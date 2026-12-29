@@ -1,0 +1,399 @@
+{
+  "chips": [
+    {
+      "designer": "MIPS architecture; custom LSI implementation for Sony Computer Entertainment",
+      "id": "mips-r3000a",
+      "kind": "CPU",
+      "name": "MIPS R3000A",
+      "notes": "Part number null: a CXD-series designation is associated with the PS1 CPU in service documentation, but no exact part number was source-verified for this dataset, so none is listed.",
+      "part_number": null,
+      "systems": [
+        "PS1"
+      ]
+    },
+    {
+      "designer": "Sony Computer Entertainment / Toshiba",
+      "id": "emotion-engine",
+      "kind": "CPU",
+      "name": "Emotion Engine",
+      "notes": "PS2 central processor, combining a MIPS-based core with vector units. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS2"
+      ]
+    },
+    {
+      "designer": "Sony Computer Entertainment",
+      "id": "graphics-synthesizer",
+      "kind": "GPU",
+      "name": "Graphics Synthesizer",
+      "notes": "PS2 graphics processor with embedded video memory. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS2"
+      ]
+    },
+    {
+      "designer": "Sony / Toshiba / IBM (STI alliance)",
+      "id": "cell-broadband-engine",
+      "kind": "CPU",
+      "name": "Cell Broadband Engine",
+      "notes": "Heterogeneous processor: one PowerPC-based PPE plus SPEs. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS3"
+      ]
+    },
+    {
+      "designer": "NVIDIA for Sony Computer Entertainment",
+      "id": "rsx-reality-synthesizer",
+      "kind": "GPU",
+      "name": "RSX Reality Synthesizer",
+      "notes": "PS3 graphics processor, paired with 256 MB GDDR3. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS3"
+      ]
+    },
+    {
+      "designer": "AMD for Sony Interactive Entertainment",
+      "id": "liverpool",
+      "kind": "SoC (codename)",
+      "name": "Liverpool",
+      "notes": "Codename of the PS4 main SoC integrating the Jaguar CPU and GCN GPU. Part number null: circulated SoC part designations were not source-verified to this dataset's standard.",
+      "part_number": null,
+      "systems": [
+        "PS4"
+      ]
+    },
+    {
+      "designer": "AMD for Sony Interactive Entertainment",
+      "id": "oberon",
+      "kind": "SoC (codename)",
+      "name": "Oberon",
+      "notes": "Codename of the PS5 main SoC integrating the Zen 2 CPU and RDNA 2 GPU. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS5"
+      ]
+    },
+    {
+      "designer": "AMD for Sony Interactive Entertainment",
+      "id": "viola",
+      "kind": "SoC (codename)",
+      "name": "Viola",
+      "notes": "Codename associated with the PS5 Pro main SoC. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS5-Pro"
+      ]
+    }
+  ],
+  "dataset_name": "Sony Matrix",
+  "provenance": "Hand-checked well-established public hardware facts only. No scraped text. Uncertain fields are null with a note; no part number is listed unless it is a source-grade fact the maintainer can stand behind.",
+  "schema_version": "0.1.0",
+  "systems": [
+    {
+      "chips": [
+        "mips-r3000a"
+      ],
+      "cpu": {
+        "architecture": "MIPS R3000A, 32-bit RISC",
+        "clock_mhz": 33.87,
+        "cores": 1,
+        "name": "MIPS R3000A (custom LSI implementation)",
+        "notes": "Launch specification. A CXD-series LSI part designation is associated with this CPU in service documentation, but no exact part number is recorded here because it was not source-verified for this dataset."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": null,
+        "clock_mhz": 53.0,
+        "name": "Sony custom GPU (geometry and drawing co-processor design)",
+        "notes": "Architecture name and TFLOPS are null: the PS1 GPU predates TFLOPS as a meaningful published figure, and no single canonical architecture name is used for it in this dataset.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "2 MB main RAM. The system also carries separate video and sound memory, which are not folded into the main RAM figure.",
+        "ram_mb": 2,
+        "ram_type": "DRAM (main RAM)"
+      },
+      "name": "PlayStation",
+      "notes": "First PlayStation home console, launched in Japan in 1994.",
+      "slug": "PS1",
+      "storage": {
+        "internal": null,
+        "media": "CD-ROM",
+        "notes": "No internal mass storage; games on CD-ROM, saves on removable Memory Cards. Internal storage is null because there is none, not because it is unknown."
+      },
+      "year": 1994
+    },
+    {
+      "chips": [
+        "emotion-engine",
+        "graphics-synthesizer"
+      ],
+      "cpu": {
+        "architecture": "MIPS-based custom CPU with vector units",
+        "clock_mhz": 294.9,
+        "cores": 1,
+        "name": "Emotion Engine",
+        "notes": "Launch clock. Later production revisions ran marginally higher (299 MHz class); the launch figure is canonical here."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": null,
+        "clock_mhz": 147.0,
+        "name": "Graphics Synthesizer",
+        "notes": "Architecture/TFLOPS null: no canonical architecture name or TFLOPS figure is recorded for the Graphics Synthesizer in this dataset.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "32 MB main RDRAM. The Graphics Synthesizer carries its own embedded video memory, not folded into this figure.",
+        "ram_mb": 32,
+        "ram_type": "RDRAM"
+      },
+      "name": "PlayStation 2",
+      "notes": "Launched in Japan in 2000.",
+      "slug": "PS2",
+      "storage": {
+        "internal": null,
+        "media": "DVD-ROM / CD-ROM",
+        "notes": "No internal mass storage in the launch model; an official hard disk add-on existed for some models/regions. Internal storage is null for the base console."
+      },
+      "year": 2000
+    },
+    {
+      "chips": [
+        "cell-broadband-engine",
+        "rsx-reality-synthesizer"
+      ],
+      "cpu": {
+        "architecture": "PowerPC-based PPE plus Synergistic Processing Elements (SPEs)",
+        "clock_mhz": 3200.0,
+        "cores": null,
+        "name": "Cell Broadband Engine",
+        "notes": "1 PPE plus 8 SPEs physically, with 7 SPEs usable by games (one disabled for yield, one reserved by the OS in typical descriptions). Core count is null in the numeric field because a single integer would misrepresent the heterogeneous PPE+SPE design; the breakdown is in this note."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": "NVIDIA-based custom GPU",
+        "clock_mhz": 500.0,
+        "name": "RSX Reality Synthesizer",
+        "notes": "TFLOPS null: published RSX floating-point figures vary by counting method, so no single figure is recorded.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "Split memory pools: 256 MB XDR system RAM plus 256 MB GDDR3 for the RSX. The ram_mb field records the combined 512 MB total; the split is the architecturally important fact.",
+        "ram_mb": 512,
+        "ram_type": "256 MB XDR (main) + 256 MB GDDR3 (graphics)"
+      },
+      "name": "PlayStation 3",
+      "notes": "Launched in 2006. First PlayStation home console with a built-in hard disk and Blu-ray as its game medium.",
+      "slug": "PS3",
+      "storage": {
+        "internal": "HDD (launch models 20 GB / 60 GB, varying by region and later model)",
+        "media": "Blu-ray Disc / DVD / CD",
+        "notes": "Internal HDD capacity varied substantially across the PS3 model range; launch capacities are noted, not a single canonical figure."
+      },
+      "year": 2006
+    },
+    {
+      "chips": [
+        "liverpool"
+      ],
+      "cpu": {
+        "architecture": "x86-64 AMD Jaguar",
+        "clock_mhz": 1600.0,
+        "cores": 8,
+        "name": "AMD Jaguar (custom, in Liverpool SoC)",
+        "notes": "Two quad-core Jaguar modules in a single SoC."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": "AMD Graphics Core Next (GCN)",
+        "clock_mhz": 800.0,
+        "name": "AMD GCN-based GPU (in Liverpool SoC)",
+        "notes": "1.84 TFLOPS is the widely published launch figure.",
+        "tflops": 1.84
+      },
+      "memory": {
+        "notes": "8 GB GDDR5 unified memory shared by CPU and GPU.",
+        "ram_mb": 8192,
+        "ram_type": "GDDR5 (unified)"
+      },
+      "name": "PlayStation 4",
+      "notes": "Launched in 2013. Liverpool is the codename of the PS4 main SoC.",
+      "slug": "PS4",
+      "storage": {
+        "internal": "HDD 500 GB (launch model)",
+        "media": "Blu-ray Disc / DVD",
+        "notes": "Later models shipped with larger HDDs; the launch figure is canonical here."
+      },
+      "year": 2013
+    },
+    {
+      "chips": [],
+      "cpu": {
+        "architecture": "x86-64 AMD Jaguar",
+        "clock_mhz": 2130.0,
+        "cores": 8,
+        "name": "AMD Jaguar (custom, uprated)",
+        "notes": "Same Jaguar architecture as PS4 at a higher clock."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": "AMD GCN (Polaris-class features)",
+        "clock_mhz": 911.0,
+        "name": "AMD Polaris-class GCN GPU",
+        "notes": "4.2 TFLOPS class is the published headline figure.",
+        "tflops": 4.2
+      },
+      "memory": {
+        "notes": "8 GB GDDR5 as on PS4, plus an additional 1 GB DDR3 used for system/application background tasks, freeing GDDR5 for games. The ram_mb field records the main GDDR5 pool only.",
+        "ram_mb": 8192,
+        "ram_type": "GDDR5 (unified), plus 1 GB DDR3"
+      },
+      "name": "PlayStation 4 Pro",
+      "notes": "Mid-generation PS4 upgrade, launched 2016. No chip entry is recorded: associations circulated for the Pro SoC were not source-verified to the standard this dataset requires, so the chips list is deliberately empty rather than guessed.",
+      "slug": "PS4-Pro",
+      "storage": {
+        "internal": "HDD 1 TB (launch model)",
+        "media": "Blu-ray Disc / DVD",
+        "notes": "Launch model capacity."
+      },
+      "year": 2016
+    },
+    {
+      "chips": [
+        "oberon"
+      ],
+      "cpu": {
+        "architecture": "x86-64 AMD Zen 2",
+        "clock_mhz": 3500.0,
+        "cores": 8,
+        "name": "AMD Zen 2 (custom)",
+        "notes": "Variable frequency, up to 3.5 GHz."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": "AMD RDNA 2",
+        "clock_mhz": 2230.0,
+        "name": "AMD RDNA 2-based GPU (in Oberon SoC)",
+        "notes": "Variable frequency up to 2.23 GHz; 10.28 TFLOPS is the published headline figure.",
+        "tflops": 10.28
+      },
+      "memory": {
+        "notes": "16 GB GDDR6 unified memory.",
+        "ram_mb": 16384,
+        "ram_type": "GDDR6 (unified)"
+      },
+      "name": "PlayStation 5",
+      "notes": "Launched in 2020. Oberon is the codename of the PS5 main SoC.",
+      "slug": "PS5",
+      "storage": {
+        "internal": "Custom NVMe SSD 825 GB (launch model)",
+        "media": "Ultra HD Blu-ray / Blu-ray / DVD (disc model only)",
+        "notes": "The Digital Edition has no optical drive. Later revisions changed the nominal SSD capacity."
+      },
+      "year": 2020
+    },
+    {
+      "chips": [
+        "viola"
+      ],
+      "cpu": {
+        "architecture": "x86-64 AMD Zen 2",
+        "clock_mhz": 3500.0,
+        "cores": 8,
+        "name": "AMD Zen 2 (custom)",
+        "notes": "Same Zen 2 CPU family as PS5, up to 3.5 GHz (a high-frequency mode up to about 3.85 GHz has been described by Sony); the base figure is canonical here."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": "AMD RDNA (enhanced over PS5, with improved ray tracing)",
+        "clock_mhz": null,
+        "name": "AMD RDNA-based GPU (enhanced, in Viola SoC)",
+        "notes": "Clock and TFLOPS are null: Sony's published Pro messaging emphasises render performance uplift and AI upscaling rather than a single canonical clock/TFLOPS pair, so none is recorded rather than importing a derived figure.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "16 GB GDDR6 as on PS5, plus 2 GB DDR5 for system tasks. The ram_mb field records the main GDDR6 pool only.",
+        "ram_mb": 16384,
+        "ram_type": "GDDR6 (unified), plus 2 GB DDR5"
+      },
+      "name": "PlayStation 5 Pro",
+      "notes": "Mid-generation PS5 upgrade, launched 2024. Viola is the codename associated with the PS5 Pro main SoC.",
+      "slug": "PS5-Pro",
+      "storage": {
+        "internal": "Custom SSD 2 TB",
+        "media": null,
+        "notes": "No built-in optical drive (an attachable disc drive is sold separately), so media is null for the base unit."
+      },
+      "year": 2024
+    },
+    {
+      "chips": [],
+      "cpu": {
+        "architecture": "MIPS32 R4k-based, with Allegrex vector extensions",
+        "clock_mhz": 333.0,
+        "cores": 1,
+        "name": "MIPS R4000-based CPU (Allegrex core)",
+        "notes": "333 MHz is the maximum/rated clock; early software ran at lower clocks (222 MHz class) by default."
+      },
+      "form_factor": "handheld",
+      "gpu": {
+        "architecture": null,
+        "clock_mhz": 166.0,
+        "name": "Sony custom graphics engine (PSP GPU)",
+        "notes": "Architecture/TFLOPS null: no canonical architecture name or TFLOPS figure is recorded for the PSP GPU.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "Launch PSP-1000: 32 MB main RAM. Later models (PSP-2000 onward) carry 64 MB. The ram_mb field records the launch figure; the variant is noted here.",
+        "ram_mb": 32,
+        "ram_type": "eDRAM-backed main memory (32 MB launch model)"
+      },
+      "name": "PlayStation Portable",
+      "notes": "Sony's first handheld PlayStation, launched in Japan in 2004. No named-chip entries are recorded for PSP in v0.1.",
+      "slug": "PSP",
+      "storage": {
+        "internal": null,
+        "media": "UMD (Universal Media Disc); Memory Stick PRO Duo for saves/downloads",
+        "notes": "No internal mass storage in most models (the PSP Go, a later variant, added 16 GB internal storage). Internal storage is null for the base model."
+      },
+      "year": 2004
+    },
+    {
+      "chips": [],
+      "cpu": {
+        "architecture": "ARM Cortex-A9, quad-core",
+        "clock_mhz": null,
+        "cores": 4,
+        "name": "ARM Cortex-A9 MPCore",
+        "notes": "Clock is null: Sony did not publish a single canonical Vita CPU clock for this dataset to record (the core is commonly run in the 333-444 MHz class depending on mode); the architecture and core count are the established facts."
+      },
+      "form_factor": "handheld",
+      "gpu": {
+        "architecture": "Imagination Technologies PowerVR SGX543",
+        "clock_mhz": null,
+        "name": "PowerVR SGX543MP4+",
+        "notes": "Clock and TFLOPS null: no single canonical published figure is recorded.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "512 MB main RAM plus a separate 128 MB of video RAM. The ram_mb field records the main RAM only.",
+        "ram_mb": 512,
+        "ram_type": "Main RAM 512 MB, plus 128 MB video RAM"
+      },
+      "name": "PlayStation Vita",
+      "notes": "Handheld successor to the PSP, launched in Japan in 2011. No named-chip entries are recorded for PS Vita in v0.1.",
+      "slug": "PS-Vita",
+      "storage": {
+        "internal": null,
+        "media": "PS Vita game card; proprietary PS Vita memory card for storage",
+        "notes": "The launch model has no user storage built in; a proprietary memory card was required for many games and all downloads. Internal storage is null for the launch model (a later model added 1 GB)."
+      },
+      "year": 2011
+    }
+  ]
+}

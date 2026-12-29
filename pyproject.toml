@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sony-matrix"
+version = "0.1.0"
+description = "A structured, queryable matrix of Sony PlayStation hardware: systems x attributes, cross-referenced by chip."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["sony_matrix*"]

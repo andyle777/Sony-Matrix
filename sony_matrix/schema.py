@@ -1,0 +1,128 @@
+"""Load and validate the Sony Matrix dataset.
+
+Validation is deliberately strict: required keys, basic types, unique
+slugs/ids, and referential integrity in both directions between systems
+and chips. Any violation raises a named error from this module.
+"""
+import json
+from pathlib import Path
+
+
+class SchemaError(ValueError):
+    """The dataset violates the Sony Matrix schema."""
+
+
+class ReferentialIntegrityError(SchemaError):
+    """A system/chip cross-reference does not resolve in both directions."""
+
+
+SYSTEM_REQUIRED = ("slug", "name", "form_factor", "year", "cpu", "gpu",
+                   "memory", "storage", "chips", "notes")
+CPU_REQUIRED = ("name", "architecture", "cores", "clock_mhz", "notes")
+GPU_REQUIRED = ("name", "architecture", "clock_mhz", "tflops", "notes")
+MEMORY_REQUIRED = ("ram_mb", "ram_type", "notes")
+STORAGE_REQUIRED = ("internal", "media", "notes")
+CHIP_REQUIRED = ("id", "name", "kind", "designer", "systems",
+                 "part_number", "notes")
+
+
+def default_data_path():
+    """Return the path of the bundled dataset."""
+    return Path(__file__).resolve().parent.parent / "data" / "matrix.json"
+
+
+def _require(obj, keys, where):
+    if not isinstance(obj, dict):
+        raise SchemaError("%s must be an object" % where)
+    for key in keys:
+        if key not in obj:
+            raise SchemaError("%s is missing required key %r" % (where, key))
+
+
+def _check_nullable_number(value, where):
+    if value is not None and not isinstance(value, (int, float)):
+        raise SchemaError("%s must be a number or null" % where)
+
+
+def validate(data):
+    """Validate a parsed dataset dict. Returns the dict unchanged."""
+    if not isinstance(data, dict):
+        raise SchemaError("dataset root must be an object")
+    for key in ("schema_version", "systems", "chips"):
+        if key not in data:
+            raise SchemaError("dataset is missing required key %r" % key)
+    if not isinstance(data["systems"], list) or not data["systems"]:
+        raise SchemaError("systems must be a non-empty list")
+    if not isinstance(data["chips"], list):
+        raise SchemaError("chips must be a list")
+
+    slugs = set()
+    for system in data["systems"]:
+        where = "system %r" % (system.get("slug") if isinstance(system, dict) else system)
+        _require(system, SYSTEM_REQUIRED, where)
+        slug = system["slug"]
+        if not isinstance(slug, str) or not slug:
+            raise SchemaError("%s: slug must be a non-empty string" % where)
+        if slug in slugs:
+            raise SchemaError("duplicate system slug %r" % slug)
+        slugs.add(slug)
+        if not isinstance(system["year"], int):
+            raise SchemaError("%s: year must be an integer" % where)
+        _require(system["cpu"], CPU_REQUIRED, where + " cpu")
+        _require(system["gpu"], GPU_REQUIRED, where + " gpu")
+        _require(system["memory"], MEMORY_REQUIRED, where + " memory")
+        _require(system["storage"], STORAGE_REQUIRED, where + " storage")
+        _check_nullable_number(system["cpu"]["clock_mhz"], where + " cpu.clock_mhz")
+        _check_nullable_number(system["gpu"]["clock_mhz"], where + " gpu.clock_mhz")
+        _check_nullable_number(system["gpu"]["tflops"], where + " gpu.tflops")
+        if system["cpu"]["cores"] is not None and not isinstance(system["cpu"]["cores"], int):
+            raise SchemaError("%s: cpu.cores must be an integer or null" % where)
+        if not isinstance(system["memory"]["ram_mb"], (int, float)) or system["memory"]["ram_mb"] <= 0:
+            raise SchemaError("%s: memory.ram_mb must be a positive number (megabytes)" % where)
+        if not isinstance(system["chips"], list):
+            raise SchemaError("%s: chips must be a list of chip ids" % where)
+
+    chip_ids = set()
+    for chip in data["chips"]:
+        where = "chip %r" % (chip.get("id") if isinstance(chip, dict) else chip)
+        _require(chip, CHIP_REQUIRED, where)
+        if chip["id"] in chip_ids:
+            raise SchemaError("duplicate chip id %r" % chip["id"])
+        chip_ids.add(chip["id"])
+        if not isinstance(chip["systems"], list):
+            raise SchemaError("%s: systems must be a list of system slugs" % where)
+
+    # Referential integrity, both directions.
+    chips_by_id = {c["id"]: c for c in data["chips"]}
+    systems_by_slug = {s["slug"]: s for s in data["systems"]}
+    for system in data["systems"]:
+        for chip_id in system["chips"]:
+            if chip_id not in chips_by_id:
+                raise ReferentialIntegrityError(
+                    "system %r lists unknown chip %r" % (system["slug"], chip_id))
+            if system["slug"] not in chips_by_id[chip_id]["systems"]:
+                raise ReferentialIntegrityError(
+                    "chip %r does not list system %r back" % (chip_id, system["slug"]))
+    for chip in data["chips"]:
+        for slug in chip["systems"]:
+            if slug not in systems_by_slug:
+                raise ReferentialIntegrityError(
+                    "chip %r lists unknown system %r" % (chip["id"], slug))
+            if chip["id"] not in systems_by_slug[slug]["chips"]:
+                raise ReferentialIntegrityError(
+                    "system %r does not list chip %r back" % (slug, chip["id"]))
+    return data
+
+
+def load(path=None):
+    """Load and validate the dataset from *path* (default: bundled data)."""
+    data_path = Path(path) if path is not None else default_data_path()
+    try:
+        text = data_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise SchemaError("cannot read dataset at %s: %s" % (data_path, exc)) from exc
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise SchemaError("dataset at %s is not valid JSON: %s" % (data_path, exc)) from exc
+    return validate(data)
