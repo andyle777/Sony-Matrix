@@ -14,29 +14,35 @@ Data-first, pure Python 3.11+, standard library only. No dependencies.
 
 ## Status
 
-**v0.1** — initial dataset and query engine. Nine systems, eight named
-chips, a validating loader, a query engine, a CLI, and a test suite.
-The dataset is small and deliberately conservative: see the accuracy
-policy below.
+**v0.2** — expanded dataset over the v0.1 query engine. Thirteen
+systems, fourteen named chips, a validating loader, a query engine,
+a CLI, and a test suite. The dataset is deliberately conservative:
+see the accuracy policy below.
 
-## Systems in v0.1
+## Systems in v0.2
 
-PS1, PS2, PS3, PS4, PS4 Pro, PS5, PS5 Pro, PSP, PS Vita — each with
-year, CPU (name / architecture / cores / clock), GPU, RAM (amount in
-MB / type), storage and media, and its recorded chips.
+PS1, PS2, PS3, PS4, PS4 Pro, PS5, PS5 Pro, PSP, PS Vita, plus the
+v0.2 additions — PSX (the 2003 Japan-only DVR/console hybrid),
+PlayStation TV, PlayStation Classic, and the PocketStation
+peripheral — each with year, CPU (name / architecture / cores /
+clock), GPU, RAM (amount in MB / type), storage and media, and its
+recorded chips.
 
 ## Example queries
 
 ```sh
 python -m sony_matrix show PS3
 python -m sony_matrix compare PS3 PS4-Pro
+python -m sony_matrix compare PSX PS2
 python -m sony_matrix chip "Cell Broadband Engine"
+python -m sony_matrix chip "Allegrex"
 python -m sony_matrix coverage
 ```
 
 Slugs are `PS1`, `PS2`, `PS3`, `PS4`, `PS4-Pro`, `PS5`, `PS5-Pro`,
-`PSP`, `PS-Vita`. Full names (e.g. `"PlayStation 3"`) are also
-accepted, case-insensitively.
+`PSP`, `PS-Vita`, `PSX`, `PS-TV`, `PS-Classic`, `PocketStation`.
+Full names (e.g. `"PlayStation 3"`) are also accepted,
+case-insensitively.
 
 Or from Python:
 
@@ -65,9 +71,9 @@ m.coverage()                           # every null field, and why
   Nothing is guessed to fill a cell.
 - **No invented part numbers.** Chip part numbers (CXD-series and
   similar) are recorded only when they are source-grade facts the
-  maintainer can stand behind. In v0.1 **no** part numbers are
+  maintainer can stand behind. Through v0.2 **no** part numbers are
   recorded — every chip's `part_number` is `null` with a note — rather
-  than risk publishing a wrong one.
+  than risk publishing a wrong one. The test suite enforces this.
 - **Corrections welcome.** A wrong fact is a bug; a missing fact with
   a source is a welcome addition. Keep the null + note discipline.
 

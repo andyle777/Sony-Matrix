@@ -19,7 +19,8 @@
       "notes": "PS2 central processor, combining a MIPS-based core with vector units. Part number null: not source-verified for this dataset.",
       "part_number": null,
       "systems": [
-        "PS2"
+        "PS2",
+        "PSX"
       ]
     },
     {
@@ -30,7 +31,8 @@
       "notes": "PS2 graphics processor with embedded video memory. Part number null: not source-verified for this dataset.",
       "part_number": null,
       "systems": [
-        "PS2"
+        "PS2",
+        "PSX"
       ]
     },
     {
@@ -87,11 +89,78 @@
       "systems": [
         "PS5-Pro"
       ]
+    },
+    {
+      "designer": "Sony Computer Entertainment (MIPS architecture-based)",
+      "id": "allegrex",
+      "kind": "CPU",
+      "name": "Allegrex",
+      "notes": "The PSP's main CPU core: a MIPS32-based design with an integrated vector floating-point unit (VFPU). Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PSP"
+      ]
+    },
+    {
+      "designer": "Sony Computer Entertainment",
+      "id": "media-engine",
+      "kind": "Secondary processor",
+      "name": "Media Engine",
+      "notes": "The PSP's secondary processor: a MIPS-based core with DSP functions handling media decoding and other work alongside Allegrex. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PSP"
+      ]
+    },
+    {
+      "designer": "Imagination Technologies",
+      "id": "powervr-sgx543mp4plus",
+      "kind": "GPU",
+      "name": "PowerVR SGX543MP4+",
+      "notes": "Four-core PowerVR SGX543 configuration (MP4) with the '+' enhancements, integrated in the Vita-class SoC used by both the PS Vita handheld and PlayStation TV. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS-Vita",
+        "PS-TV"
+      ]
+    },
+    {
+      "designer": "Sony Interactive Entertainment",
+      "id": "tempest-engine",
+      "kind": "Audio processor",
+      "name": "Tempest Engine",
+      "notes": "PS5 hardware unit dedicated to 3D audio (Tempest 3D AudioTech). Listed for PS5 only: the PS5 Pro also advertises Tempest 3D AudioTech, but attribution of the same named hardware unit in the Pro was not separately source-verified for this dataset, so the Pro is not listed. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS5"
+      ]
+    },
+    {
+      "designer": "RAD Game Tools (Oodle Kraken technology); hardware implementation by Sony Interactive Entertainment",
+      "id": "kraken",
+      "kind": "Decompression unit",
+      "name": "Kraken",
+      "notes": "Hardware decompression block in the PS5 I/O complex implementing the Kraken codec, feeding the custom SSD pipeline. Listed for PS5 only: published descriptions of the PS5 Pro retain Kraken-class decompression, but the same named-unit attribution was not separately source-verified for this dataset, so the Pro is not listed. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS5"
+      ]
+    },
+    {
+      "designer": "Sony Computer Entertainment",
+      "id": "io-processor",
+      "kind": "CPU (I/O processor)",
+      "name": "I/O Processor (IOP)",
+      "notes": "The PS2's input/output processor: a MIPS core of the R3000 family lineage — the same architectural lineage as the PS1's CPU (see the MIPS R3000A entry) - handling I/O duties and PS1 backward compatibility. It is recorded as its own chip rather than merged into the R3000A entry because it is a distinct PS2 component. Part number null: not source-verified for this dataset.",
+      "part_number": null,
+      "systems": [
+        "PS2"
+      ]
     }
   ],
   "dataset_name": "Sony Matrix",
   "provenance": "Hand-checked well-established public hardware facts only. No scraped text. Uncertain fields are null with a note; no part number is listed unless it is a source-grade fact the maintainer can stand behind.",
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "systems": [
     {
       "chips": [
@@ -130,7 +199,8 @@
     {
       "chips": [
         "emotion-engine",
-        "graphics-synthesizer"
+        "graphics-synthesizer",
+        "io-processor"
       ],
       "cpu": {
         "architecture": "MIPS-based custom CPU with vector units",
@@ -265,7 +335,9 @@
     },
     {
       "chips": [
-        "oberon"
+        "oberon",
+        "tempest-engine",
+        "kraken"
       ],
       "cpu": {
         "architecture": "x86-64 AMD Zen 2",
@@ -332,7 +404,10 @@
       "year": 2024
     },
     {
-      "chips": [],
+      "chips": [
+        "allegrex",
+        "media-engine"
+      ],
       "cpu": {
         "architecture": "MIPS32 R4k-based, with Allegrex vector extensions",
         "clock_mhz": 333.0,
@@ -354,7 +429,7 @@
         "ram_type": "eDRAM-backed main memory (32 MB launch model)"
       },
       "name": "PlayStation Portable",
-      "notes": "Sony's first handheld PlayStation, launched in Japan in 2004. No named-chip entries are recorded for PSP in v0.1.",
+      "notes": "Sony's first handheld PlayStation, launched in Japan in 2004. Allegrex (its CPU) and the Media Engine (its secondary processor) are recorded as named chips from v0.2.",
       "slug": "PSP",
       "storage": {
         "internal": null,
@@ -364,7 +439,9 @@
       "year": 2004
     },
     {
-      "chips": [],
+      "chips": [
+        "powervr-sgx543mp4plus"
+      ],
       "cpu": {
         "architecture": "ARM Cortex-A9, quad-core",
         "clock_mhz": null,
@@ -386,7 +463,7 @@
         "ram_type": "Main RAM 512 MB, plus 128 MB video RAM"
       },
       "name": "PlayStation Vita",
-      "notes": "Handheld successor to the PSP, launched in Japan in 2011. No named-chip entries are recorded for PS Vita in v0.1.",
+      "notes": "Handheld successor to the PSP, launched in Japan in 2011. Its GPU is recorded as a named chip (PowerVR SGX543MP4+) from v0.2.",
       "slug": "PS-Vita",
       "storage": {
         "internal": null,
@@ -394,6 +471,139 @@
         "notes": "The launch model has no user storage built in; a proprietary memory card was required for many games and all downloads. Internal storage is null for the launch model (a later model added 1 GB)."
       },
       "year": 2011
+    },
+    {
+      "chips": [
+        "emotion-engine",
+        "graphics-synthesizer"
+      ],
+      "cpu": {
+        "architecture": "MIPS-based custom CPU with vector units",
+        "clock_mhz": 294.9,
+        "cores": 1,
+        "name": "Emotion Engine",
+        "notes": "The same Emotion Engine as PS2, at the PS2 launch clock; the PSX is built on PS2 hardware."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": null,
+        "clock_mhz": 147.0,
+        "name": "Graphics Synthesizer",
+        "notes": "Architecture/TFLOPS null: as for PS2, no canonical architecture name or TFLOPS figure is recorded for the Graphics Synthesizer in this dataset.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "32 MB main RDRAM, as PS2.",
+        "ram_mb": 32,
+        "ram_type": "RDRAM"
+      },
+      "name": "PSX",
+      "notes": "Japan-only hybrid of a PlayStation 2 and a digital video recorder, launched in 2003 and never released outside Japan; it was also the first device to carry Sony's XMB interface. Not to be confused with the PS1, for which 'PSX' is also an informal codename — this entry is the 2003 product officially named PSX.",
+      "slug": "PSX",
+      "storage": {
+        "internal": "HDD 160 GB (launch model DESR-5000)",
+        "media": "DVD-R/RW recording; DVD-ROM / CD-ROM playback",
+        "notes": "The launch model's 160 GB HDD is canonical here; later models (DESR-7000 series, 2004) raised it to 250 GB. DVD recording is the PSX's distinguishing media feature."
+      },
+      "year": 2003
+    },
+    {
+      "chips": [
+        "powervr-sgx543mp4plus"
+      ],
+      "cpu": {
+        "architecture": "ARM Cortex-A9, quad-core",
+        "clock_mhz": null,
+        "cores": 4,
+        "name": "ARM Cortex-A9 MPCore (Vita-class SoC)",
+        "notes": "Clock is null for the same reason as the PS Vita's: Sony did not publish a single canonical CPU clock for the Vita-class SoC for this dataset to record."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": "Imagination Technologies PowerVR SGX543",
+        "clock_mhz": null,
+        "name": "PowerVR SGX543MP4+",
+        "notes": "Clock and TFLOPS null: no single canonical published figure is recorded.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "Same memory configuration as the PS Vita handheld: 512 MB main RAM plus a separate 128 MB of video RAM. The ram_mb field records the main RAM only.",
+        "ram_mb": 512,
+        "ram_type": "Main RAM 512 MB, plus 128 MB video RAM"
+      },
+      "name": "PlayStation TV",
+      "notes": "Microconsole built on the PS Vita hardware: launched in Japan in 2013 as PlayStation Vita TV and in 2014 in North America and Europe as PlayStation TV. It plays Vita, PSP and PS1-download software on a television; some Vita titles are incompatible because they depend on the handheld's touch screens or cameras.",
+      "slug": "PS-TV",
+      "storage": {
+        "internal": "1 GB flash storage (built in)",
+        "media": "PS Vita game card; PS Vita memory card",
+        "notes": "Unlike the launch PS Vita handheld, the PS TV has 1 GB of storage built in; a PS Vita memory card extends it."
+      },
+      "year": 2013
+    },
+    {
+      "chips": [],
+      "cpu": {
+        "architecture": "ARM Cortex-A35, quad-core",
+        "clock_mhz": 1500.0,
+        "cores": 4,
+        "name": "MediaTek MT8167A",
+        "notes": "An off-the-shelf MediaTek SoC identified by teardown, not a Sony custom design. 1.5 GHz is the SoC's rated maximum clock."
+      },
+      "form_factor": "home console",
+      "gpu": {
+        "architecture": "Imagination Technologies PowerVR Series8XE",
+        "clock_mhz": null,
+        "name": "PowerVR GE8300 (integrated in MT8167A)",
+        "notes": "Clock and TFLOPS null: no canonical published figures for the GPU as configured in the PlayStation Classic.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "1 GB DDR3, as identified by teardown.",
+        "ram_mb": 1024,
+        "ram_type": "DDR3"
+      },
+      "name": "PlayStation Classic",
+      "notes": "Miniature plug-and-play console in the shape of the PS1, launched in 2018; its PS1 games are emulated on commodity ARM hardware rather than original PS1 chips. No named-chip entries are recorded: the MediaTek SoC is named in the CPU record, and no separate named chips are recorded for it.",
+      "slug": "PS-Classic",
+      "storage": {
+        "internal": "16 GB eMMC flash (built-in game library)",
+        "media": null,
+        "notes": "Media is null because there is none: no optical drive and no removable game media. 20 PS1 games are built into the internal storage."
+      },
+      "year": 2018
+    },
+    {
+      "chips": [],
+      "cpu": {
+        "architecture": "ARM7TDMI, 32-bit RISC",
+        "clock_mhz": null,
+        "cores": 1,
+        "name": "Custom ARM7TDMI-based RISC CPU",
+        "notes": "Clock is null: a figure around 33 MHz is commonly cited for the PocketStation CPU, but no canonical manufacturer-published clock was source-verified for this dataset, so none is recorded."
+      },
+      "form_factor": "peripheral",
+      "gpu": {
+        "architecture": null,
+        "clock_mhz": null,
+        "name": null,
+        "notes": "No GPU: the PocketStation's 32 x 32 monochrome LCD is driven directly and there is no graphics processor to record. All GPU fields are null for that reason.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "2 KB of SRAM working memory; the ram_mb field expresses it in the schema's fixed unit of megabytes. A separate 128 KB flash memory stores downloaded applications and is recorded under storage.",
+        "ram_mb": 0.001953125,
+        "ram_type": "SRAM"
+      },
+      "name": "PocketStation",
+      "notes": "A PlayStation peripheral in memory-card format — with its own LCD, buttons, speaker and real-time clock - launched in Japan in 1999; a planned release outside Japan was cancelled. Its ARM7TDMI-class CPU is named in the CPU record; no separate named-chip entries are recorded for it.",
+      "slug": "PocketStation",
+      "storage": {
+        "internal": "128 KB flash memory",
+        "media": null,
+        "notes": "Media is null: there is no removable game medium. The PocketStation plugs into a PlayStation memory-card slot, and applications are transferred to its flash memory from a PS1; an infrared port links two PocketStations directly."
+      },
+      "year": 1999
     }
   ]
 }

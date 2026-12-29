@@ -10,7 +10,8 @@ know* — manual cross-referencing exercises.
 
 Sony Matrix stores the same facts as a matrix instead:
 
-- **Rows:** systems (PS1 … PS5 Pro, PSP, PS Vita).
+- **Rows:** systems (PS1 … PS5 Pro, PSP, PS Vita, PSX, PS TV,
+  PS Classic, PocketStation).
 - **Columns:** a fixed attribute schema (year, CPU name/architecture/
   cores/clock, GPU name/architecture/clock/TFLOPS, RAM amount/type,
   internal storage, media).
@@ -25,7 +26,7 @@ Dataset root (`data/matrix.json`):
 
 ```json
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "dataset_name": "Sony Matrix",
   "provenance": "...",
   "systems": [ ... ],
@@ -39,7 +40,7 @@ System object:
 |---|---|---|
 | `slug` | string | stable id: `PS1`, `PS4-Pro`, `PS-Vita`, … |
 | `name` | string | full product name |
-| `form_factor` | string | `home console` / `handheld` |
+| `form_factor` | string | `home console` / `handheld` / `peripheral` (v0.2) |
 | `year` | int | launch year (first launch, Japan where applicable) |
 | `cpu` | object | `name`, `architecture`, `cores`, `clock_mhz`, `notes` |
 | `gpu` | object | `name`, `architecture`, `clock_mhz`, `tflops`, `notes` |
@@ -94,6 +95,26 @@ test suite requires every coverage entry to carry a non-empty note.
    system (null + note where unknown), to `schema.py`'s required
    keys, to `COMPARE_ATTRIBUTES` if it should be comparable, and to
    the tests.
+
+## v0.2 changes
+
+- **Systems added:** PSX, PlayStation TV, PlayStation Classic,
+  PocketStation (13 total).
+- **Chips added:** Allegrex, Media Engine, PowerVR SGX543MP4+,
+  Tempest Engine, Kraken, I/O Processor (IOP) (14 total). The
+  Tempest Engine and Kraken are listed for PS5 only: the PS5 Pro's
+  attribution of the same named units was not separately
+  source-verified, and the dataset records the caution rather than
+  the assumption.
+- **Schema extension (minimal):** the `form_factor` vocabulary gains
+  `peripheral` so the PocketStation — a memory-card-format
+  PlayStation accessory, not a console or handheld — is typed
+  honestly instead of being forced into a console category. No keys
+  were added or renamed; `schema.py` is unchanged (form_factor was
+  already a free string), and `schema_version` moved to `0.2.0` to
+  mark the vocabulary change. A device with no GPU at all (the
+  PocketStation) records every GPU field as null with the reason in
+  the GPU `notes`, per the existing null discipline.
 
 ## Non-goals (v0.1)
 

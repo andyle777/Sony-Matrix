@@ -6,7 +6,8 @@ Usage:
     python -m sony_matrix chip "Cell Broadband Engine"
     python -m sony_matrix coverage
 
-System slugs: PS1, PS2, PS3, PS4, PS4-Pro, PS5, PS5-Pro, PSP, PS-Vita.
+System slugs: PS1, PS2, PS3, PS4, PS4-Pro, PS5, PS5-Pro, PSP, PS-Vita,
+PSX, PS-TV, PS-Classic, PocketStation.
 Full names (e.g. "PlayStation 3") are also accepted, case-insensitively.
 """
 import argparse
