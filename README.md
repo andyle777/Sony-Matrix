@@ -16,7 +16,8 @@ Data-first, pure Python 3.11+, standard library only. No dependencies.
 
 **v0.2** — expanded dataset over the v0.1 query engine. Thirteen
 systems, fourteen named chips, a validating loader, a query engine,
-a CLI, and a test suite. The dataset is deliberately conservative:
+a CLI, and a test suite (19 tests, passing). Coverage records 49
+null-with-reason entries. The dataset is deliberately conservative:
 see the accuracy policy below.
 
 ## Systems in v0.2
