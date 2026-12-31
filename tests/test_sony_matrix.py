@@ -14,11 +14,12 @@ class DatasetTests(unittest.TestCase):
         cls.matrix = Matrix(cls.data)
 
     def test_dataset_loads_and_validates(self):
-        self.assertEqual(len(self.data["systems"]), 13)
+        self.assertEqual(len(self.data["systems"]), 14)
         slugs = set(self.matrix.slugs())
         for expected in ("PS1", "PS2", "PS3", "PS4", "PS4-Pro",
                          "PS5", "PS5-Pro", "PSP", "PS-Vita",
-                         "PSX", "PS-TV", "PS-Classic", "PocketStation"):
+                         "PSX", "PS-TV", "PS-Classic", "PocketStation",
+                         "PS-Portal"):
             self.assertIn(expected, slugs)
 
     def test_referential_integrity_holds(self):
@@ -78,8 +79,11 @@ class DatasetTests(unittest.TestCase):
     # -- v0.2 additions ---------------------------------------------------
 
     def test_v02_counts(self):
-        self.assertEqual(len(self.data["systems"]), 13)
-        self.assertEqual(len(self.data["chips"]), 14)
+        # v0.2 baseline was 13 systems / 14 chips; v0.3 supersedes it
+        # (see test_v03_counts). Kept as the historical marker, updated
+        # to the current counts so the suite stays green.
+        self.assertEqual(len(self.data["systems"]), 14)
+        self.assertEqual(len(self.data["chips"]), 16)
 
     def test_systems_with_chip_allegrex(self):
         systems = self.matrix.systems_with_chip("Allegrex")
@@ -94,10 +98,10 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual([s["slug"] for s in systems], ["PS-Vita", "PS-TV"])
 
     def test_systems_with_chip_tempest_engine(self):
-        # As curated for v0.2: PS5 only; the Pro attribution was not
-        # separately source-verified, so it is deliberately not listed.
+        # v0.3 (M2): Sony's official PS5 Pro product page lists Tempest
+        # 3D AudioTech, source-verifying the Pro attribution.
         systems = self.matrix.systems_with_chip("Tempest Engine")
-        self.assertEqual([s["slug"] for s in systems], ["PS5"])
+        self.assertEqual([s["slug"] for s in systems], ["PS5", "PS5-Pro"])
 
     def test_systems_with_chip_kraken(self):
         systems = self.matrix.systems_with_chip("kraken")
@@ -141,6 +145,135 @@ class DatasetTests(unittest.TestCase):
         tv = self.matrix.get_system("PlayStation TV")
         self.assertEqual(tv["slug"], "PS-TV")
         self.assertEqual(tv["memory"]["ram_mb"], 512)
+
+    # -- v0.3 additions ---------------------------------------------------
+
+    def test_v03_counts(self):
+        self.assertEqual(len(self.data["systems"]), 14)
+        self.assertEqual(len(self.data["chips"]), 16)
+        self.assertEqual(self.data["schema_version"], "0.3.0")
+
+    def test_neo_chip_for_ps4_pro(self):
+        # M1: Neo SoC entry; PS4-Pro chips list no longer empty.
+        neo = self.matrix.get_chip("neo")
+        self.assertEqual(neo["name"], "Neo")
+        self.assertEqual(neo["kind"], "SoC (codename)")
+        self.assertEqual(neo["designer"], "AMD for Sony Interactive Entertainment")
+        self.assertEqual(neo["systems"], ["PS4-Pro"])
+        self.assertIsNone(neo["part_number"])
+        systems = self.matrix.systems_with_chip("neo")
+        self.assertEqual([s["slug"] for s in systems], ["PS4-Pro"])
+        self.assertEqual(self.matrix.get_system("PS4-Pro")["chips"], ["neo"])
+
+    def test_tempest_engine_in_ps5_pro_chip_list(self):
+        # M2, system side of the cross-reference.
+        self.assertIn("tempest-engine",
+                      self.matrix.get_system("PS5-Pro")["chips"])
+        # M5 is HOLD: Kraken must stay PS5 only.
+        self.assertEqual(self.matrix.get_chip("kraken")["systems"], ["PS5"])
+
+    def test_ps5_pro_tflops(self):
+        # M3: 16.7 TFLOPS from Sony's official PS5 Pro specifications;
+        # GPU clock stays null with a reason.
+        gpu = self.matrix.get_system("PS5-Pro")["gpu"]
+        self.assertEqual(gpu["tflops"], 16.7)
+        self.assertIsNone(gpu["clock_mhz"])
+        self.assertIn("16.7", gpu["notes"])
+
+    def test_mediatek_chip_for_ps_classic(self):
+        # M4: MT8167A entry; PS-Classic chips list no longer empty.
+        chip = self.matrix.get_chip("mediatek-mt8167a")
+        self.assertEqual(chip["name"], "MediaTek MT8167A")
+        self.assertEqual(chip["kind"], "SoC")
+        self.assertEqual(chip["designer"], "MediaTek")
+        self.assertEqual(chip["systems"], ["PS-Classic"])
+        self.assertIsNone(chip["part_number"])
+        self.assertEqual(self.matrix.get_system("PS-Classic")["chips"],
+                         ["mediatek-mt8167a"])
+
+    def test_playstation_portal_row(self):
+        # M6: source-grade facts only; chip identification labelled
+        # teardown-grade and UNCONFIRMED; gaps null with reasons.
+        portal = self.matrix.get_system("PS-Portal")
+        self.assertEqual(portal["name"], "PlayStation Portal")
+        self.assertEqual(portal["year"], 2023)
+        self.assertEqual(portal["form_factor"], "handheld")
+        self.assertIn("UNCONFIRMED", portal["cpu"]["name"])
+        self.assertIn("teardown-grade", portal["cpu"]["name"])
+        self.assertIsNone(portal["cpu"]["clock_mhz"])
+        self.assertTrue(portal["cpu"]["notes"])
+        self.assertIsNone(portal["memory"]["ram_mb"])
+        self.assertTrue(portal["memory"]["notes"])
+        self.assertIn("Remote Play", portal["notes"])
+        self.assertIn("8-inch 1080p", portal["notes"])
+        self.assertEqual(portal["chips"], [])
+        coverage = self.matrix.coverage()
+        portal_entries = [e for e in coverage if e["slug"] == "PS-Portal"]
+        self.assertTrue(portal_entries)
+        for entry in portal_entries:
+            self.assertTrue(entry["note"])
+
+    def test_process_nm_on_every_chip(self):
+        # M7: key present on every chip; sourced values only.
+        expected = {
+            "emotion-engine": 250,
+            "cell-broadband-engine": 90,
+            "rsx-reality-synthesizer": 90,
+            "liverpool": 28,
+            "oberon": 7,
+            "allegrex": 90,
+        }
+        for chip in self.data["chips"]:
+            self.assertIn("process_nm", chip)
+            if chip["id"] in expected:
+                self.assertEqual(chip["process_nm"], expected[chip["id"]],
+                                 chip["id"])
+            else:
+                self.assertIsNone(chip["process_nm"], chip["id"])
+                self.assertTrue(chip["notes"])  # reason in notes
+        # Viola explicitly stays null (teardown-grade reporting only).
+        self.assertIsNone(self.matrix.get_chip("viola")["process_nm"])
+
+    def test_architecture_family_on_every_chip(self):
+        # M8: key present on every chip; sourced families only.
+        for chip in self.data["chips"]:
+            self.assertIn("architecture_family", chip)
+            if chip["architecture_family"] is None:
+                self.assertTrue(chip["notes"])  # reason in notes
+        self.assertIn("GCN 2", self.matrix.get_chip("liverpool")["architecture_family"])
+        self.assertIn("Polaris", self.matrix.get_chip("neo")["architecture_family"])
+        self.assertIn("RDNA 2", self.matrix.get_chip("oberon")["architecture_family"])
+        self.assertEqual(self.matrix.get_chip("powervr-sgx543mp4plus")["architecture_family"],
+                         "PowerVR SGX")
+
+    def test_family_queries(self):
+        # M8: family is queryable, at chip and system level.
+        mips = self.matrix.chips_with_family("MIPS")
+        self.assertEqual({c["id"] for c in mips},
+                         {"mips-r3000a", "allegrex", "io-processor"})
+        zen2 = self.matrix.chips_with_family("Zen 2")
+        self.assertEqual({c["id"] for c in zen2}, {"oberon", "viola"})
+        self.assertEqual({s["slug"] for s in self.matrix.systems_with_family("Zen 2")},
+                         {"PS5", "PS5-Pro"})
+        self.assertEqual({s["slug"] for s in self.matrix.systems_with_family("PowerVR SGX")},
+                         {"PS-Vita", "PS-TV"})
+        self.assertEqual({s["slug"] for s in self.matrix.systems_with_family("GCN 4")},
+                         {"PS4-Pro"})
+        # Null families never match.
+        self.assertEqual(self.matrix.chips_with_family("No Such Family"), [])
+
+    def test_new_chip_nulls_in_coverage(self):
+        coverage = self.matrix.coverage()
+        attrs = {(e["slug"], e["attribute"]) for e in coverage}
+        # New chips add policy part-number nulls; unsourced process /
+        # family nulls are audited by coverage too.
+        self.assertIn(("neo", "Chip part number (Neo)"), attrs)
+        self.assertIn(("mediatek-mt8167a", "Chip process node (MediaTek MT8167A)"), attrs)
+        self.assertIn(("viola", "Chip process node (Viola)"), attrs)
+        # Filled values must not appear as coverage nulls.
+        self.assertNotIn(("PS5-Pro", "GPU TFLOPS"), attrs)
+        self.assertNotIn(("PS4-Pro", "Chips"), attrs)
+        self.assertNotIn(("PS-Classic", "Chips"), attrs)
 
     def test_cli_show_smoke(self):
         buf = io.StringIO()

@@ -7,7 +7,7 @@ Usage:
     python -m sony_matrix coverage
 
 System slugs: PS1, PS2, PS3, PS4, PS4-Pro, PS5, PS5-Pro, PSP, PS-Vita,
-PSX, PS-TV, PS-Classic, PocketStation.
+PSX, PS-TV, PS-Classic, PocketStation, PS-Portal.
 Full names (e.g. "PlayStation 3") are also accepted, case-insensitively.
 """
 import argparse
@@ -82,6 +82,8 @@ def _chip(matrix, args):
     print("  Kind:         %s" % _fmt(chip["kind"]))
     print("  Designer:     %s" % _fmt(chip["designer"]))
     print("  Part number:  %s" % _fmt(chip["part_number"]))
+    print("  Process (nm): %s" % _fmt(chip.get("process_nm")))
+    print("  Family:       %s" % _fmt(chip.get("architecture_family")))
     systems = matrix.systems_with_chip(chip["id"])
     print("  Systems:      %s" % ", ".join(
         "%s (%s)" % (s["name"], s["slug"]) for s in systems))

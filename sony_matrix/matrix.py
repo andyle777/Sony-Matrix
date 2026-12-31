@@ -117,6 +117,27 @@ class Matrix:
         system = self.get_system(slug)
         return [self._chips[chip_id] for chip_id in system["chips"]]
 
+    def chips_with_family(self, family):
+        """Return chips whose architecture_family matches *family*.
+
+        Matching is case-insensitive and substring-based, so "Zen 2"
+        matches a family recorded as "AMD RDNA 2 (GPU) / Zen 2 (CPU)".
+        Chips with a null architecture_family never match.
+        """
+        wanted = str(family).strip().lower()
+        return [chip for chip in self.data["chips"]
+                if chip.get("architecture_family")
+                and wanted in chip["architecture_family"].lower()]
+
+    def systems_with_family(self, family):
+        """Return the list of system dicts using a chip of *family*."""
+        slugs = []
+        for chip in self.chips_with_family(family):
+            for slug in chip["systems"]:
+                if slug not in slugs:
+                    slugs.append(slug)
+        return [self._systems[slug] for slug in slugs]
+
     # -- comparison ------------------------------------------------------
     def compare(self, a, b):
         """Attribute-by-attribute comparison of two systems.
@@ -172,6 +193,18 @@ class Matrix:
                 report.append({
                     "slug": chip["id"],
                     "attribute": "Chip part number (%s)" % chip["name"],
+                    "note": chip["notes"],
+                })
+            if chip.get("process_nm") is None:
+                report.append({
+                    "slug": chip["id"],
+                    "attribute": "Chip process node (%s)" % chip["name"],
+                    "note": chip["notes"],
+                })
+            if chip.get("architecture_family") is None:
+                report.append({
+                    "slug": chip["id"],
+                    "attribute": "Chip architecture family (%s)" % chip["name"],
                     "note": chip["notes"],
                 })
         return report

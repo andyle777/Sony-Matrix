@@ -23,7 +23,7 @@ GPU_REQUIRED = ("name", "architecture", "clock_mhz", "tflops", "notes")
 MEMORY_REQUIRED = ("ram_mb", "ram_type", "notes")
 STORAGE_REQUIRED = ("internal", "media", "notes")
 CHIP_REQUIRED = ("id", "name", "kind", "designer", "systems",
-                 "part_number", "notes")
+                 "part_number", "process_nm", "architecture_family", "notes")
 
 
 def default_data_path():
@@ -77,8 +77,11 @@ def validate(data):
         _check_nullable_number(system["gpu"]["tflops"], where + " gpu.tflops")
         if system["cpu"]["cores"] is not None and not isinstance(system["cpu"]["cores"], int):
             raise SchemaError("%s: cpu.cores must be an integer or null" % where)
-        if not isinstance(system["memory"]["ram_mb"], (int, float)) or system["memory"]["ram_mb"] <= 0:
-            raise SchemaError("%s: memory.ram_mb must be a positive number (megabytes)" % where)
+        # ram_mb may be null (with the reason in memory.notes) where no
+        # source-grade figure exists, e.g. the PlayStation Portal in v0.3.
+        if system["memory"]["ram_mb"] is not None:
+            if not isinstance(system["memory"]["ram_mb"], (int, float)) or system["memory"]["ram_mb"] <= 0:
+                raise SchemaError("%s: memory.ram_mb must be a positive number (megabytes) or null" % where)
         if not isinstance(system["chips"], list):
             raise SchemaError("%s: chips must be a list of chip ids" % where)
 
@@ -91,6 +94,9 @@ def validate(data):
         chip_ids.add(chip["id"])
         if not isinstance(chip["systems"], list):
             raise SchemaError("%s: systems must be a list of system slugs" % where)
+        _check_nullable_number(chip["process_nm"], where + " process_nm")
+        if chip["architecture_family"] is not None and not isinstance(chip["architecture_family"], str):
+            raise SchemaError("%s: architecture_family must be a string or null" % where)
 
     # Referential integrity, both directions.
     chips_by_id = {c["id"]: c for c in data["chips"]}

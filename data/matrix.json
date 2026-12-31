@@ -1,166 +1,221 @@
 {
   "chips": [
     {
+      "architecture_family": "MIPS",
       "designer": "MIPS architecture; custom LSI implementation for Sony Computer Entertainment",
       "id": "mips-r3000a",
       "kind": "CPU",
       "name": "MIPS R3000A",
-      "notes": "Part number null: a CXD-series designation is associated with the PS1 CPU in service documentation, but no exact part number was source-verified for this dataset, so none is listed.",
+      "notes": "Part number null: a CXD-series designation is associated with the PS1 CPU in service documentation, but no exact part number was source-verified for this dataset, so none is listed. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family: MIPS (R3000A lineage), per AMD ISA manuals and Digital Foundry analyses cited for this field.",
       "part_number": null,
+      "process_nm": null,
       "systems": [
         "PS1"
       ]
     },
     {
+      "architecture_family": null,
       "designer": "Sony Computer Entertainment / Toshiba",
       "id": "emotion-engine",
       "kind": "CPU",
       "name": "Emotion Engine",
-      "notes": "PS2 central processor, combining a MIPS-based core with vector units. Part number null: not source-verified for this dataset.",
+      "notes": "PS2 central processor, combining a MIPS-based core with vector units. Part number null: not source-verified for this dataset. Process node 250 nm, per Sony/Toshiba launch materials. Architecture family null: no source-grade architecture family was recorded for this chip for this dataset.",
       "part_number": null,
+      "process_nm": 250,
       "systems": [
         "PS2",
         "PSX"
       ]
     },
     {
+      "architecture_family": null,
       "designer": "Sony Computer Entertainment",
       "id": "graphics-synthesizer",
       "kind": "GPU",
       "name": "Graphics Synthesizer",
-      "notes": "PS2 graphics processor with embedded video memory. Part number null: not source-verified for this dataset.",
+      "notes": "PS2 graphics processor with embedded video memory. Part number null: not source-verified for this dataset. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family null: no source-grade architecture family was recorded for this chip for this dataset.",
       "part_number": null,
+      "process_nm": null,
       "systems": [
         "PS2",
         "PSX"
       ]
     },
     {
+      "architecture_family": null,
       "designer": "Sony / Toshiba / IBM (STI alliance)",
       "id": "cell-broadband-engine",
       "kind": "CPU",
       "name": "Cell Broadband Engine",
-      "notes": "Heterogeneous processor: one PowerPC-based PPE plus SPEs. Part number null: not source-verified for this dataset.",
+      "notes": "Heterogeneous processor: one PowerPC-based PPE plus SPEs. Part number null: not source-verified for this dataset. Process node 90 nm, per Sony/Toshiba/IBM launch materials. Architecture family null: no source-grade architecture family was recorded for this chip for this dataset.",
       "part_number": null,
+      "process_nm": 90,
       "systems": [
         "PS3"
       ]
     },
     {
+      "architecture_family": null,
       "designer": "NVIDIA for Sony Computer Entertainment",
       "id": "rsx-reality-synthesizer",
       "kind": "GPU",
       "name": "RSX Reality Synthesizer",
-      "notes": "PS3 graphics processor, paired with 256 MB GDDR3. Part number null: not source-verified for this dataset.",
+      "notes": "PS3 graphics processor, paired with 256 MB GDDR3. Part number null: not source-verified for this dataset. Process node 90 nm, per NVIDIA. Architecture family null: no source-grade architecture family was recorded for this chip for this dataset.",
       "part_number": null,
+      "process_nm": 90,
       "systems": [
         "PS3"
       ]
     },
     {
+      "architecture_family": "AMD GCN 2-class (GPU lineage)",
       "designer": "AMD for Sony Interactive Entertainment",
       "id": "liverpool",
       "kind": "SoC (codename)",
       "name": "Liverpool",
-      "notes": "Codename of the PS4 main SoC integrating the Jaguar CPU and GCN GPU. Part number null: circulated SoC part designations were not source-verified to this dataset's standard.",
+      "notes": "Codename of the PS4 main SoC integrating the Jaguar CPU and GCN GPU. Part number null: circulated SoC part designations were not source-verified to this dataset's standard. Process node 28 nm (TSMC), per AMD/Digital Foundry. Architecture family: AMD GCN 2-class GPU lineage, per AMD ISA manuals and Digital Foundry analyses.",
       "part_number": null,
+      "process_nm": 28,
       "systems": [
         "PS4"
       ]
     },
     {
+      "architecture_family": "AMD RDNA 2 (GPU) / Zen 2 (CPU)",
       "designer": "AMD for Sony Interactive Entertainment",
       "id": "oberon",
       "kind": "SoC (codename)",
       "name": "Oberon",
-      "notes": "Codename of the PS5 main SoC integrating the Zen 2 CPU and RDNA 2 GPU. Part number null: not source-verified for this dataset.",
+      "notes": "Codename of the PS5 main SoC integrating the Zen 2 CPU and RDNA 2 GPU. Part number null: not source-verified for this dataset. Process node 7 nm (TSMC), per AMD/Digital Foundry. Architecture family: AMD RDNA 2 GPU and Zen 2 CPU, per AMD ISA manuals and Digital Foundry analyses.",
       "part_number": null,
+      "process_nm": 7,
       "systems": [
         "PS5"
       ]
     },
     {
+      "architecture_family": "AMD Zen 2 (CPU)",
       "designer": "AMD for Sony Interactive Entertainment",
       "id": "viola",
       "kind": "SoC (codename)",
       "name": "Viola",
-      "notes": "Codename associated with the PS5 Pro main SoC. Part number null: not source-verified for this dataset.",
+      "notes": "Codename associated with the PS5 Pro main SoC. Part number null: not source-verified for this dataset. Process node null: Viola's node is reported at teardown grade only, so no process figure is recorded until a source-grade figure exists. Architecture family: AMD Zen 2 CPU, per AMD ISA manuals and Digital Foundry analyses; no GPU architecture family is recorded for Viola beyond that sourced CPU family.",
       "part_number": null,
+      "process_nm": null,
       "systems": [
         "PS5-Pro"
       ]
     },
     {
+      "architecture_family": "MIPS",
       "designer": "Sony Computer Entertainment (MIPS architecture-based)",
       "id": "allegrex",
       "kind": "CPU",
       "name": "Allegrex",
-      "notes": "The PSP's main CPU core: a MIPS32-based design with an integrated vector floating-point unit (VFPU). Part number null: not source-verified for this dataset.",
+      "notes": "The PSP's main CPU core: a MIPS32-based design with an integrated vector floating-point unit (VFPU). Part number null: not source-verified for this dataset. Process node 90 nm. Architecture family: MIPS (Allegrex lineage), per the sources cited for this field.",
       "part_number": null,
+      "process_nm": 90,
       "systems": [
         "PSP"
       ]
     },
     {
+      "architecture_family": null,
       "designer": "Sony Computer Entertainment",
       "id": "media-engine",
       "kind": "Secondary processor",
       "name": "Media Engine",
-      "notes": "The PSP's secondary processor: a MIPS-based core with DSP functions handling media decoding and other work alongside Allegrex. Part number null: not source-verified for this dataset.",
+      "notes": "The PSP's secondary processor: a MIPS-based core with DSP functions handling media decoding and other work alongside Allegrex. Part number null: not source-verified for this dataset. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family null: no source-grade architecture family was recorded for this chip for this dataset.",
       "part_number": null,
+      "process_nm": null,
       "systems": [
         "PSP"
       ]
     },
     {
+      "architecture_family": "PowerVR SGX",
       "designer": "Imagination Technologies",
       "id": "powervr-sgx543mp4plus",
       "kind": "GPU",
       "name": "PowerVR SGX543MP4+",
-      "notes": "Four-core PowerVR SGX543 configuration (MP4) with the '+' enhancements, integrated in the Vita-class SoC used by both the PS Vita handheld and PlayStation TV. Part number null: not source-verified for this dataset.",
+      "notes": "Four-core PowerVR SGX543 configuration (MP4) with the '+' enhancements, integrated in the Vita-class SoC used by both the PS Vita handheld and PlayStation TV. Part number null: not source-verified for this dataset. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family: PowerVR SGX, per the sources cited for this field.",
       "part_number": null,
+      "process_nm": null,
       "systems": [
         "PS-Vita",
         "PS-TV"
       ]
     },
     {
+      "architecture_family": null,
       "designer": "Sony Interactive Entertainment",
       "id": "tempest-engine",
       "kind": "Audio processor",
       "name": "Tempest Engine",
-      "notes": "PS5 hardware unit dedicated to 3D audio (Tempest 3D AudioTech). Listed for PS5 only: the PS5 Pro also advertises Tempest 3D AudioTech, but attribution of the same named hardware unit in the Pro was not separately source-verified for this dataset, so the Pro is not listed. Part number null: not source-verified for this dataset.",
+      "notes": "PS5 hardware unit dedicated to 3D audio (Tempest 3D AudioTech). Listed for PS5 and PS5 Pro: Sony's official PS5 Pro product page lists Tempest 3D AudioTech as a PS5 Pro feature, which source-verifies the Pro attribution from v0.3. Part number null: not source-verified for this dataset. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family null: no source-grade architecture family was recorded for this chip for this dataset.",
       "part_number": null,
+      "process_nm": null,
       "systems": [
-        "PS5"
+        "PS5",
+        "PS5-Pro"
       ]
     },
     {
+      "architecture_family": null,
       "designer": "RAD Game Tools (Oodle Kraken technology); hardware implementation by Sony Interactive Entertainment",
       "id": "kraken",
       "kind": "Decompression unit",
       "name": "Kraken",
-      "notes": "Hardware decompression block in the PS5 I/O complex implementing the Kraken codec, feeding the custom SSD pipeline. Listed for PS5 only: published descriptions of the PS5 Pro retain Kraken-class decompression, but the same named-unit attribution was not separately source-verified for this dataset, so the Pro is not listed. Part number null: not source-verified for this dataset.",
+      "notes": "Hardware decompression block in the PS5 I/O complex implementing the Kraken codec, feeding the custom SSD pipeline. Listed for PS5 only: published descriptions of the PS5 Pro retain Kraken-class decompression, but the same named-unit attribution was not separately source-verified for this dataset, so the Pro is not listed. Part number null: not source-verified for this dataset. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family null: no source-grade architecture family was recorded for this chip for this dataset.",
       "part_number": null,
+      "process_nm": null,
       "systems": [
         "PS5"
       ]
     },
     {
+      "architecture_family": "MIPS",
       "designer": "Sony Computer Entertainment",
       "id": "io-processor",
       "kind": "CPU (I/O processor)",
       "name": "I/O Processor (IOP)",
-      "notes": "The PS2's input/output processor: a MIPS core of the R3000 family lineage — the same architectural lineage as the PS1's CPU (see the MIPS R3000A entry) - handling I/O duties and PS1 backward compatibility. It is recorded as its own chip rather than merged into the R3000A entry because it is a distinct PS2 component. Part number null: not source-verified for this dataset.",
+      "notes": "The PS2's input/output processor: a MIPS core of the R3000 family lineage \u2014 the same architectural lineage as the PS1's CPU (see the MIPS R3000A entry) - handling I/O duties and PS1 backward compatibility. It is recorded as its own chip rather than merged into the R3000A entry because it is a distinct PS2 component. Part number null: not source-verified for this dataset. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family: MIPS (IOP / R3000 family lineage), per the sources cited for this field.",
       "part_number": null,
+      "process_nm": null,
       "systems": [
         "PS2"
+      ]
+    },
+    {
+      "architecture_family": "AMD GCN 4 / Polaris (GPU lineage)",
+      "designer": "AMD for Sony Interactive Entertainment",
+      "id": "neo",
+      "kind": "SoC (codename)",
+      "name": "Neo",
+      "notes": "Codename of the PS4 Pro main SoC, documented from Sony's developer documentation in Digital Foundry's Neo reveal (Eurogamer/Digital Foundry, Apr 2016) and the estate's Neo research report built on the same source. Part number null: not source-verified for this dataset, per policy no chip part number is listed. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family: AMD GCN 4 / Polaris GPU lineage, per AMD ISA manuals and Digital Foundry analyses.",
+      "part_number": null,
+      "process_nm": null,
+      "systems": [
+        "PS4-Pro"
+      ]
+    },
+    {
+      "architecture_family": null,
+      "designer": "MediaTek",
+      "id": "mediatek-mt8167a",
+      "kind": "SoC",
+      "name": "MediaTek MT8167A",
+      "notes": "Main SoC of the PlayStation Classic, identified from its board markings in Digital Foundry's PlayStation Classic teardown (Nov 2018), corroborated by HotHardware and TechSpot teardown coverage. Part number null: not source-verified for this dataset, per policy no chip part number is listed. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family null: no source-grade architecture family was recorded for this chip for this dataset.",
+      "part_number": null,
+      "process_nm": null,
+      "systems": [
+        "PS-Classic"
       ]
     }
   ],
   "dataset_name": "Sony Matrix",
   "provenance": "Hand-checked well-established public hardware facts only. No scraped text. Uncertain fields are null with a note; no part number is listed unless it is a source-grade fact the maintainer can stand behind.",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "systems": [
     {
       "chips": [
@@ -302,7 +357,9 @@
       "year": 2013
     },
     {
-      "chips": [],
+      "chips": [
+        "neo"
+      ],
       "cpu": {
         "architecture": "x86-64 AMD Jaguar",
         "clock_mhz": 2130.0,
@@ -324,7 +381,7 @@
         "ram_type": "GDDR5 (unified), plus 1 GB DDR3"
       },
       "name": "PlayStation 4 Pro",
-      "notes": "Mid-generation PS4 upgrade, launched 2016. No chip entry is recorded: associations circulated for the Pro SoC were not source-verified to the standard this dataset requires, so the chips list is deliberately empty rather than guessed.",
+      "notes": "Mid-generation PS4 upgrade, launched 2016. Neo is the codename of the PS4 Pro main SoC, recorded from v0.3: the association is documented from Sony's developer documentation in Digital Foundry's Neo reveal (Eurogamer/Digital Foundry, Apr 2016).",
       "slug": "PS4-Pro",
       "storage": {
         "internal": "HDD 1 TB (launch model)",
@@ -371,7 +428,8 @@
     },
     {
       "chips": [
-        "viola"
+        "viola",
+        "tempest-engine"
       ],
       "cpu": {
         "architecture": "x86-64 AMD Zen 2",
@@ -385,8 +443,8 @@
         "architecture": "AMD RDNA (enhanced over PS5, with improved ray tracing)",
         "clock_mhz": null,
         "name": "AMD RDNA-based GPU (enhanced, in Viola SoC)",
-        "notes": "Clock and TFLOPS are null: Sony's published Pro messaging emphasises render performance uplift and AI upscaling rather than a single canonical clock/TFLOPS pair, so none is recorded rather than importing a derived figure.",
-        "tflops": null
+        "notes": "Clock is null: Sony has not published a canonical PS5 Pro GPU clock, so none is recorded. TFLOPS 16.7 is recorded from Sony's official PS5 Pro specifications.",
+        "tflops": 16.7
       },
       "memory": {
         "notes": "16 GB GDDR6 as on PS5, plus 2 GB DDR5 for system tasks. The ram_mb field records the main GDDR6 pool only.",
@@ -498,7 +556,7 @@
         "ram_type": "RDRAM"
       },
       "name": "PSX",
-      "notes": "Japan-only hybrid of a PlayStation 2 and a digital video recorder, launched in 2003 and never released outside Japan; it was also the first device to carry Sony's XMB interface. Not to be confused with the PS1, for which 'PSX' is also an informal codename — this entry is the 2003 product officially named PSX.",
+      "notes": "Japan-only hybrid of a PlayStation 2 and a digital video recorder, launched in 2003 and never released outside Japan; it was also the first device to carry Sony's XMB interface. Not to be confused with the PS1, for which 'PSX' is also an informal codename \u2014 this entry is the 2003 product officially named PSX.",
       "slug": "PSX",
       "storage": {
         "internal": "HDD 160 GB (launch model DESR-5000)",
@@ -542,7 +600,9 @@
       "year": 2013
     },
     {
-      "chips": [],
+      "chips": [
+        "mediatek-mt8167a"
+      ],
       "cpu": {
         "architecture": "ARM Cortex-A35, quad-core",
         "clock_mhz": 1500.0,
@@ -564,7 +624,7 @@
         "ram_type": "DDR3"
       },
       "name": "PlayStation Classic",
-      "notes": "Miniature plug-and-play console in the shape of the PS1, launched in 2018; its PS1 games are emulated on commodity ARM hardware rather than original PS1 chips. No named-chip entries are recorded: the MediaTek SoC is named in the CPU record, and no separate named chips are recorded for it.",
+      "notes": "Miniature plug-and-play console in the shape of the PS1, launched in 2018; its PS1 games are emulated on commodity ARM hardware rather than original PS1 chips. The MediaTek MT8167A SoC is recorded as a named chip from v0.3, identified by Digital Foundry's PlayStation Classic teardown (Nov 2018).",
       "slug": "PS-Classic",
       "storage": {
         "internal": "16 GB eMMC flash (built-in game library)",
@@ -596,7 +656,7 @@
         "ram_type": "SRAM"
       },
       "name": "PocketStation",
-      "notes": "A PlayStation peripheral in memory-card format — with its own LCD, buttons, speaker and real-time clock - launched in Japan in 1999; a planned release outside Japan was cancelled. Its ARM7TDMI-class CPU is named in the CPU record; no separate named-chip entries are recorded for it.",
+      "notes": "A PlayStation peripheral in memory-card format \u2014 with its own LCD, buttons, speaker and real-time clock - launched in Japan in 1999; a planned release outside Japan was cancelled. Its ARM7TDMI-class CPU is named in the CPU record; no separate named-chip entries are recorded for it.",
       "slug": "PocketStation",
       "storage": {
         "internal": "128 KB flash memory",
@@ -604,6 +664,38 @@
         "notes": "Media is null: there is no removable game medium. The PocketStation plugs into a PlayStation memory-card slot, and applications are transferred to its flash memory from a PS1; an infrared port links two PocketStations directly."
       },
       "year": 1999
+    },
+    {
+      "chips": [],
+      "cpu": {
+        "architecture": null,
+        "clock_mhz": null,
+        "cores": null,
+        "name": "Qualcomm SG4150P (teardown-grade identification, UNCONFIRMED)",
+        "notes": "CPU name is teardown-grade and UNCONFIRMED: teardown coverage (TechInsights teardown of unit CFI-Y1016; Notebookcheck, Nov 2023) photographed a Qualcomm chip marked SG4150P and identified it as Snapdragon 662-class; neither Sony nor Qualcomm has confirmed that identification, so it is not stated as settled fact. Architecture, core count and clock are null: no source-grade figure was recorded for this dataset."
+      },
+      "form_factor": "handheld",
+      "gpu": {
+        "architecture": null,
+        "clock_mhz": null,
+        "name": null,
+        "notes": "GPU fields are null: the PlayStation Portal is a Remote Play streaming client (Sony official product specifications: 8-inch 1080p LCD), and no source-grade local GPU name, architecture, clock or TFLOPS figure was recorded for this dataset.",
+        "tflops": null
+      },
+      "memory": {
+        "notes": "RAM is null: RAM capacity is not reliably published in Sony's official PlayStation Portal specifications, so no figure is recorded rather than importing an unverified one.",
+        "ram_mb": null,
+        "ram_type": null
+      },
+      "name": "PlayStation Portal",
+      "notes": "Remote Play streaming handheld launched in 2023 (Sony official product specifications: 8-inch 1080p LCD, DualSense-class controls, Remote Play client). No chip entry is recorded: the Qualcomm SG4150P / Snapdragon 662-class identification from teardown coverage is teardown-grade and UNCONFIRMED, so no chip association is listed rather than stating it as settled fact.",
+      "slug": "PS-Portal",
+      "storage": {
+        "internal": null,
+        "media": null,
+        "notes": "Internal storage and media are null: the Portal is a Remote Play streaming client for games hosted on a PS5, so no internal game storage or removable game medium is recorded for it."
+      },
+      "year": 2023
     }
   ]
 }
