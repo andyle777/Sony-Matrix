@@ -26,7 +26,7 @@ Dataset root (`data/matrix.json`):
 
 ```json
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.4.0",
   "dataset_name": "Sony Matrix",
   "provenance": "...",
   "systems": [ ... ],
@@ -48,6 +48,7 @@ System object:
 | `storage` | object | `internal`, `media`, `notes` |
 | `chips` | list of chip ids | must resolve, and be listed back |
 | `notes` | string | system-level notes, incl. reasons for an empty chips list |
+| `successor` | string \| null | slug of the next system in the same line (v0.4); null where the line ends or no successor exists. Validated to resolve to another system in the dataset. Not a comparable attribute, so it is not in `COMPARE_ATTRIBUTES`. |
 
 Chip object: `id`, `name`, `kind`, `designer`, `systems` (list of
 slugs), `part_number`, `notes`.
@@ -115,6 +116,38 @@ test suite requires every coverage entry to carry a non-empty note.
   mark the vocabulary change. A device with no GPU at all (the
   PocketStation) records every GPU field as null with the reason in
   the GPU `notes`, per the existing null discipline.
+
+## v0.3 changes
+
+- **Systems added:** PlayStation Portal (14 total), recorded at
+  teardown grade where Sony has not confirmed the hardware (its
+  Qualcomm chip identification is labelled UNCONFIRMED in the data).
+- **Chips added:** Neo (PS4 Pro) and MediaTek MT8167A (PlayStation
+  Classic) (16 total), closing the two empty system chip lists.
+- **Attribution:** the Tempest Engine is also credited to PS5 Pro
+  (Sony's official PS5 Pro product page names Tempest 3D AudioTech);
+  Kraken stays PS5-only — its Pro attribution was not separately
+  source-verified (the M5 hold, pinned by a test).
+- **Figures:** PS5 Pro GPU recorded at 16.7 TFLOPS from Sony's
+  official PS5 Pro specifications; its GPU clock stays null.
+- **Schema extension:** `process_nm` and `architecture_family` on
+  every chip (null + note where unsourced), per extension rule 5.
+
+## v0.4 changes (WS7, 1 Jan 2027)
+
+- **Systems added:** PlayStation VR (2016) and PlayStation VR2
+  (2023), both typed `peripheral` (16 total). Both are null-heavy by
+  discipline: neither headset has a source-grade chip record (PS
+  VR2's MediaTek VR SoC was announced in Nov 2022 but never publicly
+  named), and every null carries its reason.
+- **Schema extension:** `successor` on every system, per extension
+  rule 5 — added to all rows, to `schema.py`'s required keys, and
+  validated as a resolvable, non-self link. The mainline chain walks
+  PS1 → PS2 → PS3 → PS4 → PS4 Pro → PS5 → PS5 Pro; PSP → PS Vita;
+  PS VR → PS VR2.
+- **Documentation repair:** the v0.3 push left this file, the README
+  status section and `pyproject.toml` describing v0.2; all three
+  are reconciled to the dataset they ship with.
 
 ## Non-goals (v0.1)
 

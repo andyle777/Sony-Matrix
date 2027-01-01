@@ -17,7 +17,7 @@ class ReferentialIntegrityError(SchemaError):
 
 
 SYSTEM_REQUIRED = ("slug", "name", "form_factor", "year", "cpu", "gpu",
-                   "memory", "storage", "chips", "notes")
+                   "memory", "storage", "chips", "notes", "successor")
 CPU_REQUIRED = ("name", "architecture", "cores", "clock_mhz", "notes")
 GPU_REQUIRED = ("name", "architecture", "clock_mhz", "tflops", "notes")
 MEMORY_REQUIRED = ("ram_mb", "ram_type", "notes")
@@ -117,6 +117,21 @@ def validate(data):
             if chip["id"] not in systems_by_slug[slug]["chips"]:
                 raise ReferentialIntegrityError(
                     "system %r does not list chip %r back" % (slug, chip["id"]))
+
+    # Successor links (v0.4): null, or the slug of another system in the
+    # dataset. A cycle is impossible to validate cheaply here beyond
+    # self-reference, so self-links are rejected and the test suite
+    # walks the main chains end to end.
+    for system in data["systems"]:
+        succ = system["successor"]
+        if succ is None:
+            continue
+        if not isinstance(succ, str) or succ not in systems_by_slug:
+            raise ReferentialIntegrityError(
+                "system %r has unknown successor %r" % (system["slug"], succ))
+        if succ == system["slug"]:
+            raise ReferentialIntegrityError(
+                "system %r is its own successor" % system["slug"])
     return data
 
 

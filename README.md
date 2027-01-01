@@ -14,20 +14,20 @@ Data-first, pure Python 3.11+, standard library only. No dependencies.
 
 ## Status
 
-**v0.2** — expanded dataset over the v0.1 query engine. Thirteen
-systems, fourteen named chips, a validating loader, a query engine,
-a CLI, and a test suite (19 tests, passing). Coverage records 49
-null-with-reason entries. The dataset is deliberately conservative:
-see the accuracy policy below.
+**v0.4** — sixteen systems, sixteen named chips, a validating
+loader, a query engine, a CLI, and a test suite. The dataset is
+deliberately conservative: see the accuracy policy below.
 
-## Systems in v0.2
+## Systems
 
-PS1, PS2, PS3, PS4, PS4 Pro, PS5, PS5 Pro, PSP, PS Vita, plus the
-v0.2 additions — PSX (the 2003 Japan-only DVR/console hybrid),
-PlayStation TV, PlayStation Classic, and the PocketStation
-peripheral — each with year, CPU (name / architecture / cores /
-clock), GPU, RAM (amount in MB / type), storage and media, and its
-recorded chips.
+PS1, PS2, PS3, PS4, PS4 Pro, PS5, PS5 Pro, PSP, PS Vita, PSX (the
+2003 Japan-only DVR/console hybrid), PlayStation TV, PlayStation
+Classic, the PocketStation peripheral, the PlayStation Portal
+(v0.3), and the PlayStation VR and PlayStation VR2 headsets (v0.4)
+— each with year, CPU (name / architecture / cores / clock), GPU,
+RAM (amount in MB / type), storage and media, its recorded chips,
+and (from v0.4) a `successor` link to the next system in its line
+where one exists.
 
 ## Example queries
 

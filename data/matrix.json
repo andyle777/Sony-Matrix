@@ -179,7 +179,7 @@
       "id": "io-processor",
       "kind": "CPU (I/O processor)",
       "name": "I/O Processor (IOP)",
-      "notes": "The PS2's input/output processor: a MIPS core of the R3000 family lineage \u2014 the same architectural lineage as the PS1's CPU (see the MIPS R3000A entry) - handling I/O duties and PS1 backward compatibility. It is recorded as its own chip rather than merged into the R3000A entry because it is a distinct PS2 component. Part number null: not source-verified for this dataset. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family: MIPS (IOP / R3000 family lineage), per the sources cited for this field.",
+      "notes": "The PS2's input/output processor: a MIPS core of the R3000 family lineage — the same architectural lineage as the PS1's CPU (see the MIPS R3000A entry) - handling I/O duties and PS1 backward compatibility. It is recorded as its own chip rather than merged into the R3000A entry because it is a distinct PS2 component. Part number null: not source-verified for this dataset. Process node null: no source-grade process figure was recorded for this chip for this dataset. Architecture family: MIPS (IOP / R3000 family lineage), per the sources cited for this field.",
       "part_number": null,
       "process_nm": null,
       "systems": [
@@ -215,7 +215,7 @@
   ],
   "dataset_name": "Sony Matrix",
   "provenance": "Hand-checked well-established public hardware facts only. No scraped text. Uncertain fields are null with a note; no part number is listed unless it is a source-grade fact the maintainer can stand behind.",
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "systems": [
     {
       "chips": [
@@ -249,7 +249,8 @@
         "media": "CD-ROM",
         "notes": "No internal mass storage; games on CD-ROM, saves on removable Memory Cards. Internal storage is null because there is none, not because it is unknown."
       },
-      "year": 1994
+      "year": 1994,
+      "successor": "PS2"
     },
     {
       "chips": [
@@ -285,7 +286,8 @@
         "media": "DVD-ROM / CD-ROM",
         "notes": "No internal mass storage in the launch model; an official hard disk add-on existed for some models/regions. Internal storage is null for the base console."
       },
-      "year": 2000
+      "year": 2000,
+      "successor": "PS3"
     },
     {
       "chips": [
@@ -320,7 +322,8 @@
         "media": "Blu-ray Disc / DVD / CD",
         "notes": "Internal HDD capacity varied substantially across the PS3 model range; launch capacities are noted, not a single canonical figure."
       },
-      "year": 2006
+      "year": 2006,
+      "successor": "PS4"
     },
     {
       "chips": [
@@ -354,7 +357,8 @@
         "media": "Blu-ray Disc / DVD",
         "notes": "Later models shipped with larger HDDs; the launch figure is canonical here."
       },
-      "year": 2013
+      "year": 2013,
+      "successor": "PS4-Pro"
     },
     {
       "chips": [
@@ -388,7 +392,8 @@
         "media": "Blu-ray Disc / DVD",
         "notes": "Launch model capacity."
       },
-      "year": 2016
+      "year": 2016,
+      "successor": "PS5"
     },
     {
       "chips": [
@@ -424,7 +429,8 @@
         "media": "Ultra HD Blu-ray / Blu-ray / DVD (disc model only)",
         "notes": "The Digital Edition has no optical drive. Later revisions changed the nominal SSD capacity."
       },
-      "year": 2020
+      "year": 2020,
+      "successor": "PS5-Pro"
     },
     {
       "chips": [
@@ -459,7 +465,8 @@
         "media": null,
         "notes": "No built-in optical drive (an attachable disc drive is sold separately), so media is null for the base unit."
       },
-      "year": 2024
+      "year": 2024,
+      "successor": null
     },
     {
       "chips": [
@@ -494,7 +501,8 @@
         "media": "UMD (Universal Media Disc); Memory Stick PRO Duo for saves/downloads",
         "notes": "No internal mass storage in most models (the PSP Go, a later variant, added 16 GB internal storage). Internal storage is null for the base model."
       },
-      "year": 2004
+      "year": 2004,
+      "successor": "PS-Vita"
     },
     {
       "chips": [
@@ -528,7 +536,8 @@
         "media": "PS Vita game card; proprietary PS Vita memory card for storage",
         "notes": "The launch model has no user storage built in; a proprietary memory card was required for many games and all downloads. Internal storage is null for the launch model (a later model added 1 GB)."
       },
-      "year": 2011
+      "year": 2011,
+      "successor": null
     },
     {
       "chips": [
@@ -556,14 +565,15 @@
         "ram_type": "RDRAM"
       },
       "name": "PSX",
-      "notes": "Japan-only hybrid of a PlayStation 2 and a digital video recorder, launched in 2003 and never released outside Japan; it was also the first device to carry Sony's XMB interface. Not to be confused with the PS1, for which 'PSX' is also an informal codename \u2014 this entry is the 2003 product officially named PSX.",
+      "notes": "Japan-only hybrid of a PlayStation 2 and a digital video recorder, launched in 2003 and never released outside Japan; it was also the first device to carry Sony's XMB interface. Not to be confused with the PS1, for which 'PSX' is also an informal codename — this entry is the 2003 product officially named PSX.",
       "slug": "PSX",
       "storage": {
         "internal": "HDD 160 GB (launch model DESR-5000)",
         "media": "DVD-R/RW recording; DVD-ROM / CD-ROM playback",
         "notes": "The launch model's 160 GB HDD is canonical here; later models (DESR-7000 series, 2004) raised it to 250 GB. DVD recording is the PSX's distinguishing media feature."
       },
-      "year": 2003
+      "year": 2003,
+      "successor": null
     },
     {
       "chips": [
@@ -597,7 +607,8 @@
         "media": "PS Vita game card; PS Vita memory card",
         "notes": "Unlike the launch PS Vita handheld, the PS TV has 1 GB of storage built in; a PS Vita memory card extends it."
       },
-      "year": 2013
+      "year": 2013,
+      "successor": null
     },
     {
       "chips": [
@@ -631,7 +642,8 @@
         "media": null,
         "notes": "Media is null because there is none: no optical drive and no removable game media. 20 PS1 games are built into the internal storage."
       },
-      "year": 2018
+      "year": 2018,
+      "successor": null
     },
     {
       "chips": [],
@@ -656,14 +668,15 @@
         "ram_type": "SRAM"
       },
       "name": "PocketStation",
-      "notes": "A PlayStation peripheral in memory-card format \u2014 with its own LCD, buttons, speaker and real-time clock - launched in Japan in 1999; a planned release outside Japan was cancelled. Its ARM7TDMI-class CPU is named in the CPU record; no separate named-chip entries are recorded for it.",
+      "notes": "A PlayStation peripheral in memory-card format — with its own LCD, buttons, speaker and real-time clock - launched in Japan in 1999; a planned release outside Japan was cancelled. Its ARM7TDMI-class CPU is named in the CPU record; no separate named-chip entries are recorded for it.",
       "slug": "PocketStation",
       "storage": {
         "internal": "128 KB flash memory",
         "media": null,
         "notes": "Media is null: there is no removable game medium. The PocketStation plugs into a PlayStation memory-card slot, and applications are transferred to its flash memory from a PS1; an infrared port links two PocketStations directly."
       },
-      "year": 1999
+      "year": 1999,
+      "successor": null
     },
     {
       "chips": [],
@@ -695,7 +708,74 @@
         "media": null,
         "notes": "Internal storage and media are null: the Portal is a Remote Play streaming client for games hosted on a PS5, so no internal game storage or removable game medium is recorded for it."
       },
-      "year": 2023
+      "year": 2023,
+      "successor": null
+    },
+    {
+      "slug": "PS-VR",
+      "name": "PlayStation VR",
+      "form_factor": "peripheral",
+      "year": 2016,
+      "cpu": {
+        "name": null,
+        "architecture": null,
+        "cores": null,
+        "clock_mhz": null,
+        "notes": "No host CPU of its own is recorded: the headset is driven by the connected PS4, with an external Processor Unit handling frame interpolation and video pass-through; no source-grade CPU record for the headset itself was recorded for this dataset."
+      },
+      "gpu": {
+        "name": null,
+        "architecture": null,
+        "clock_mhz": null,
+        "tflops": null,
+        "notes": "No GPU of its own: rendering is performed by the connected PS4. The headset's display is a 5.7-inch OLED panel at 1920 x 1080 (960 x 1080 per eye) with 90/120 Hz refresh modes, per Sony's published PlayStation VR specifications."
+      },
+      "memory": {
+        "ram_mb": null,
+        "ram_type": null,
+        "notes": "No main RAM pool is recorded: the headset carries no host memory of its own in Sony's published specifications."
+      },
+      "storage": {
+        "internal": null,
+        "media": null,
+        "notes": "Not applicable: the headset stores nothing; games and media reside on the connected PS4."
+      },
+      "chips": [],
+      "notes": "Virtual-reality headset for the PS4, launched in 2016 (Sony published specifications: 5.7-inch OLED, 1920 x 1080, up to 120 Hz refresh). No named-chip entries are recorded: no chip inside the headset or its Processor Unit was source-verified to this dataset's standard.",
+      "successor": "PS-VR2"
+    },
+    {
+      "slug": "PS-VR2",
+      "name": "PlayStation VR2",
+      "form_factor": "peripheral",
+      "year": 2023,
+      "cpu": {
+        "name": null,
+        "architecture": null,
+        "cores": null,
+        "clock_mhz": null,
+        "notes": "Sony and MediaTek publicly announced (Nov 2022) that PS VR2 uses MediaTek's first VR SoC, but the chip was never publicly named, and no source-grade CPU name, architecture, core count or clock was recorded for this dataset."
+      },
+      "gpu": {
+        "name": null,
+        "architecture": null,
+        "clock_mhz": null,
+        "tflops": null,
+        "notes": "No separate GPU record: graphics are rendered by the connected PS5. The headset's displays are OLED panels at 2000 x 2040 per eye, with eye tracking and headset feedback, per Sony's PlayStation VR2 specification reveal (PlayStation Blog, Feb 2022)."
+      },
+      "memory": {
+        "ram_mb": null,
+        "ram_type": null,
+        "notes": "No main RAM pool is recorded: the headset carries no host memory of its own in Sony's published specifications."
+      },
+      "storage": {
+        "internal": null,
+        "media": null,
+        "notes": "Not applicable: the headset stores nothing; games and media reside on the connected PS5."
+      },
+      "chips": [],
+      "notes": "Virtual-reality headset for the PS5, launched in 2023 (Sony published specifications: 2000 x 2040 OLED per eye, eye tracking, headset feedback). Its MediaTek VR SoC was announced but never publicly named, so no chip entry is recorded rather than naming it by inference.",
+      "successor": null
     }
   ]
 }

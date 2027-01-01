@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sony-matrix"
-version = "0.2.0"
+version = "0.4.0"
 description = "A structured, queryable matrix of Sony PlayStation hardware: systems x attributes, cross-referenced by chip."
 readme = "README.md"
 license = { text = "MIT" }

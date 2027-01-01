@@ -14,12 +14,12 @@ class DatasetTests(unittest.TestCase):
         cls.matrix = Matrix(cls.data)
 
     def test_dataset_loads_and_validates(self):
-        self.assertEqual(len(self.data["systems"]), 14)
+        self.assertEqual(len(self.data["systems"]), 16)
         slugs = set(self.matrix.slugs())
         for expected in ("PS1", "PS2", "PS3", "PS4", "PS4-Pro",
                          "PS5", "PS5-Pro", "PSP", "PS-Vita",
                          "PSX", "PS-TV", "PS-Classic", "PocketStation",
-                         "PS-Portal"):
+                         "PS-Portal", "PS-VR", "PS-VR2"):
             self.assertIn(expected, slugs)
 
     def test_referential_integrity_holds(self):
@@ -79,10 +79,11 @@ class DatasetTests(unittest.TestCase):
     # -- v0.2 additions ---------------------------------------------------
 
     def test_v02_counts(self):
-        # v0.2 baseline was 13 systems / 14 chips; v0.3 supersedes it
-        # (see test_v03_counts). Kept as the historical marker, updated
-        # to the current counts so the suite stays green.
-        self.assertEqual(len(self.data["systems"]), 14)
+        # v0.2 baseline was 13 systems / 14 chips; v0.3 and v0.4
+        # supersede it (see test_v03_counts / test_v04_counts). Kept
+        # as the historical marker, updated to the current counts so
+        # the suite stays green.
+        self.assertEqual(len(self.data["systems"]), 16)
         self.assertEqual(len(self.data["chips"]), 16)
 
     def test_systems_with_chip_allegrex(self):
@@ -149,9 +150,10 @@ class DatasetTests(unittest.TestCase):
     # -- v0.3 additions ---------------------------------------------------
 
     def test_v03_counts(self):
-        self.assertEqual(len(self.data["systems"]), 14)
+        # v0.3 baseline was 14 systems / 16 chips; v0.4 supersedes it
+        # (see test_v04_counts). Historical marker, counts updated.
+        self.assertEqual(len(self.data["systems"]), 16)
         self.assertEqual(len(self.data["chips"]), 16)
-        self.assertEqual(self.data["schema_version"], "0.3.0")
 
     def test_neo_chip_for_ps4_pro(self):
         # M1: Neo SoC entry; PS4-Pro chips list no longer empty.
@@ -283,6 +285,44 @@ class DatasetTests(unittest.TestCase):
         out = buf.getvalue()
         self.assertIn("PlayStation 3", out)
         self.assertIn("Cell Broadband Engine", out)
+
+    # -- v0.4 additions (WS7, 1 Jan 2027) ---------------------------------
+
+    def test_v04_counts(self):
+        self.assertEqual(len(self.data["systems"]), 16)
+        self.assertEqual(len(self.data["chips"]), 16)
+        self.assertEqual(self.data["schema_version"], "0.4.0")
+
+    def test_vr_rows_present_and_null_disciplined(self):
+        # M9: the VR line joins as peripherals; every null carries its
+        # reason in the neighbouring notes (enforced suite-wide by the
+        # coverage test) and no chip is named by inference.
+        vr = self.matrix.get_system("PS-VR")
+        self.assertEqual(vr["year"], 2016)
+        self.assertEqual(vr["form_factor"], "peripheral")
+        self.assertEqual(vr["chips"], [])
+        vr2 = self.matrix.get_system("PS-VR2")
+        self.assertEqual(vr2["year"], 2023)
+        self.assertEqual(vr2["form_factor"], "peripheral")
+        self.assertEqual(vr2["chips"], [])
+        self.assertIsNone(vr2["cpu"]["name"])
+
+    def test_successor_chains(self):
+        # M10: mainline chain walks PS1 -> ... -> PS5-Pro and ends;
+        # handheld chain PSP -> PS-Vita; VR chain PS-VR -> PS-VR2.
+        by_slug = {s["slug"]: s for s in self.data["systems"]}
+        chain, cur = [], "PS1"
+        while cur is not None:
+            chain.append(cur)
+            cur = by_slug[cur]["successor"]
+        self.assertEqual(chain, ["PS1", "PS2", "PS3", "PS4", "PS4-Pro",
+                                 "PS5", "PS5-Pro"])
+        self.assertEqual(by_slug["PSP"]["successor"], "PS-Vita")
+        self.assertIsNone(by_slug["PS-Vita"]["successor"])
+        self.assertEqual(by_slug["PS-VR"]["successor"], "PS-VR2")
+        self.assertIsNone(by_slug["PS-VR2"]["successor"])
+        for s in self.data["systems"]:
+            self.assertNotEqual(s["successor"], s["slug"])
 
 
 if __name__ == "__main__":
