@@ -41,7 +41,8 @@ python -m sony_matrix coverage
 ```
 
 Slugs are `PS1`, `PS2`, `PS3`, `PS4`, `PS4-Pro`, `PS5`, `PS5-Pro`,
-`PSP`, `PS-Vita`, `PSX`, `PS-TV`, `PS-Classic`, `PocketStation`.
+`PSP`, `PS-Vita`, `PSX`, `PS-TV`, `PS-Classic`, `PocketStation`,
+`PS-Portal`, `PS-VR`, `PS-VR2`.
 Full names (e.g. `"PlayStation 3"`) are also accepted,
 case-insensitively.
 
@@ -53,7 +54,7 @@ from sony_matrix.matrix import Matrix
 m = Matrix.load()
 m.get_system("PS3")
 m.compare("PS3", "PS4-Pro")            # attribute-by-attribute rows
-m.systems_with_chip("Emotion Engine")  # -> [PS2]
+m.systems_with_chip("Emotion Engine")  # -> [PS2, PSX]
 m.chip_index()                         # every chip -> its systems
 m.coverage()                           # every null field, and why
 ```
@@ -72,7 +73,7 @@ m.coverage()                           # every null field, and why
   Nothing is guessed to fill a cell.
 - **No invented part numbers.** Chip part numbers (CXD-series and
   similar) are recorded only when they are source-grade facts the
-  maintainer can stand behind. Through v0.2 **no** part numbers are
+  maintainer can stand behind. Through v0.4 **no** part numbers are
   recorded — every chip's `part_number` is `null` with a note — rather
   than risk publishing a wrong one. The test suite enforces this.
 - **Corrections welcome.** A wrong fact is a bug; a missing fact with

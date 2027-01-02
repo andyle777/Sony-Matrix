@@ -7,14 +7,24 @@ Usage:
     python -m sony_matrix coverage
 
 System slugs: PS1, PS2, PS3, PS4, PS4-Pro, PS5, PS5-Pro, PSP, PS-Vita,
-PSX, PS-TV, PS-Classic, PocketStation, PS-Portal.
+PSX, PS-TV, PS-Classic, PocketStation, PS-Portal, PS-VR, PS-VR2.
 Full names (e.g. "PlayStation 3") are also accepted, case-insensitively.
 """
 import argparse
+import os
 import sys
 
 from .matrix import Matrix, UnknownChipError, UnknownSystemError
 from .schema import SchemaError
+
+
+def _silence_broken_pipe():
+    """Point stdout at devnull so no later flush can re-raise EPIPE."""
+    try:
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+    except OSError:
+        pass
 
 
 def _fmt(value):
@@ -55,6 +65,11 @@ def _show(matrix, args):
         print("    Note: %s" % storage["notes"])
     chips = matrix.chips_for_system(system["slug"])
     print("  Chips:        %s" % (", ".join(c["name"] for c in chips) if chips else "(none recorded)"))
+    succ = system["successor"]
+    if succ is not None:
+        print("  Successor:    %s (%s)" % (matrix.get_system(succ)["name"], succ))
+    else:
+        print("  Successor:    (none)")
     if system["notes"]:
         print("  Notes: %s" % system["notes"])
     return 0
@@ -129,10 +144,19 @@ def main(argv=None):
         print("dataset error: %s" % exc, file=sys.stderr)
         return 2
     try:
-        return args.func(matrix, args)
+        result = args.func(matrix, args)
+        # Flush explicitly while a BrokenPipeError can still be
+        # caught: if the reader closed the pipe early (`| head -3`),
+        # the error otherwise surfaces only at interpreter shutdown,
+        # as an "Exception ignored" traceback and exit code 120.
+        sys.stdout.flush()
+        return result
     except (UnknownSystemError, UnknownChipError) as exc:
         print("error: %s" % exc.args[0], file=sys.stderr)
         return 2
+    except BrokenPipeError:
+        _silence_broken_pipe()
+        return 0
 
 
 if __name__ == "__main__":

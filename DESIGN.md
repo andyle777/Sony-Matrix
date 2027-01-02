@@ -51,7 +51,7 @@ System object:
 | `successor` | string \| null | slug of the next system in the same line (v0.4); null where the line ends or no successor exists. Validated to resolve to another system in the dataset. Not a comparable attribute, so it is not in `COMPARE_ATTRIBUTES`. |
 
 Chip object: `id`, `name`, `kind`, `designer`, `systems` (list of
-slugs), `part_number`, `notes`.
+slugs), `part_number`, `process_nm`, `architecture_family`, `notes`.
 
 Units are fixed by the schema: clocks in MHz, RAM in MB, TFLOPS as a
 plain number. Split memory pools (e.g. PS3's 256 MB XDR + 256 MB

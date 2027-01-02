@@ -1,3 +1,4 @@
+import copy
 import io
 import unittest
 from contextlib import redirect_stdout
@@ -323,6 +324,90 @@ class DatasetTests(unittest.TestCase):
         self.assertIsNone(by_slug["PS-VR2"]["successor"])
         for s in self.data["systems"]:
             self.assertNotEqual(s["successor"], s["slug"])
+
+
+class PatchPassTests(unittest.TestCase):
+    """Regression tests for the 2 Jan 2027 patch pass."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = schema.load()
+        cls.matrix = Matrix(cls.data)
+
+    def test_package_version_matches_dataset(self):
+        import sony_matrix
+        self.assertEqual(sony_matrix.__version__,
+                         self.data["schema_version"])
+
+    def test_schema_rejects_boolean_numbers(self):
+        # bool is a subclass of int; JSON true/false must not pass
+        # the integer/number checks in a hand-edited dataset.
+        for mutate in (
+                lambda d: d["systems"][0].update(year=True),
+                lambda d: d["systems"][0]["cpu"].update(cores=False),
+                lambda d: d["systems"][0]["cpu"].update(clock_mhz=True),
+                lambda d: d["systems"][0]["memory"].update(ram_mb=True),
+                lambda d: d["chips"][0].update(process_nm=False)):
+            data = copy.deepcopy(self.data)
+            mutate(data)
+            with self.assertRaises(schema.SchemaError):
+                schema.validate(data)
+
+    def test_schema_rejects_duplicate_chip_name(self):
+        data = copy.deepcopy(self.data)
+        dupe = copy.deepcopy(data["chips"][0])
+        dupe["id"] = "duplicate-name-chip"
+        dupe["systems"] = []
+        data["chips"].append(dupe)
+        with self.assertRaises(schema.SchemaError):
+            schema.validate(data)
+
+    def test_schema_rejects_duplicate_system_name(self):
+        data = copy.deepcopy(self.data)
+        data["systems"][1]["name"] = data["systems"][0]["name"]
+        with self.assertRaises(schema.SchemaError):
+            schema.validate(data)
+
+    def test_schema_rejects_nonstring_chip_id(self):
+        data = copy.deepcopy(self.data)
+        data["chips"][0]["id"] = ["not", "a", "string"]
+        with self.assertRaises(schema.SchemaError):
+            schema.validate(data)
+
+    def test_family_query_empty_matches_nothing(self):
+        self.assertEqual(self.matrix.chips_with_family(""), [])
+        self.assertEqual(self.matrix.chips_with_family("   "), [])
+        self.assertEqual(self.matrix.systems_with_family(""), [])
+
+    def test_cli_show_includes_successor(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = cli_main(["show", "PS1"])
+        self.assertEqual(code, 0)
+        self.assertIn("Successor:    PlayStation 2 (PS2)", buf.getvalue())
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = cli_main(["show", "PS5-Pro"])
+        self.assertEqual(code, 0)
+        self.assertIn("Successor:    (none)", buf.getvalue())
+
+    def test_cli_broken_pipe_exits_quietly(self):
+        # `coverage | head` closes the pipe early; the CLI must exit 0
+        # without a BrokenPipeError traceback.
+        import subprocess
+        import sys
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "sony_matrix", "coverage"],
+            cwd=str(root), stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, text=True)
+        proc.stdout.readline()
+        proc.stdout.close()
+        stderr = proc.stderr.read()
+        code = proc.wait()
+        self.assertEqual(code, 0)
+        self.assertNotIn("BrokenPipeError", stderr)
 
 
 if __name__ == "__main__":

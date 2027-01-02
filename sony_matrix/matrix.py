@@ -125,6 +125,8 @@ class Matrix:
         Chips with a null architecture_family never match.
         """
         wanted = str(family).strip().lower()
+        if not wanted:
+            return []
         return [chip for chip in self.data["chips"]
                 if chip.get("architecture_family")
                 and wanted in chip["architecture_family"].lower()]
